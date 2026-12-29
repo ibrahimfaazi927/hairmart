@@ -20,8 +20,8 @@ export default function AdminLoginPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#080A0E',
-        backgroundImage: 'radial-gradient(ellipse at center, rgba(246, 201, 38, 0.08) 0%, #080A0E 70%)',
+        background: 'var(--surface-page)',
+        backgroundImage: 'radial-gradient(ellipse at center, rgba(246, 201, 38, 0.08) 0%, var(--surface-page) 70%)',
         padding: '20px',
       }}
     >
@@ -45,19 +45,19 @@ export default function AdminLoginPage() {
             fontFamily: "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif",
             fontWeight: 800,
             fontSize: '24px',
-            color: '#FFFFFF',
+            color: 'var(--text-strong)',
             letterSpacing: '-0.02em',
             lineHeight: 1.1,
           }}
         >
-          Hair <span style={{ color: '#F6C926' }}>Mart</span>
+          Hair <span style={{ color: 'var(--gold-highlight)' }}>Mart</span>
         </div>
         <div
           style={{
             fontFamily: "'Playfair Display', Georgia, cursive",
             fontStyle: 'italic',
             fontSize: '15px',
-            color: '#F6C926',
+            color: 'var(--gold-highlight)',
             marginTop: '1px',
             marginBottom: '4px',
           }}
@@ -86,7 +86,7 @@ export default function AdminLoginPage() {
             marginBottom: '20px',
           }}
         >
-          <div style={{ fontSize: '14px', fontWeight: 700, color: '#F6C926', marginBottom: '4px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--gold-highlight)', marginBottom: '4px' }}>
             🔓 Direct Admin Access Enabled
           </div>
           <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0 }}>

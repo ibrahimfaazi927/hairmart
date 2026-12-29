@@ -176,9 +176,9 @@ export default function ServicesPage() {
                   justifyContent: 'space-between',
                   marginBottom: '12px',
                   paddingBottom: '6px',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderBottom: '1px solid var(--border-card)',
                 }}>
-                  <h2 className="heading-sm" style={{ color: '#FFFFFF', fontSize: '17px' }}>
+                  <h2 className="heading-sm" style={{ color: 'var(--text-strong)', fontSize: '17px' }}>
                     {category}
                   </h2>
                   <span className="badge badge-gold" style={{ fontSize: '10px' }}>

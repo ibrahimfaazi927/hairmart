@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Logo from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 
 interface NavItem {
   href: string;
@@ -154,17 +155,17 @@ export default function AdminLayout({
     <div className="admin-layout">
       {/* Sidebar */}
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="admin-sidebar-logo" style={{ display: 'flex', alignItems: 'center', gap: '11px', paddingBottom: '16px', marginBottom: '16px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="admin-sidebar-logo" style={{ display: 'flex', alignItems: 'center', gap: '11px', paddingBottom: '16px', marginBottom: '16px', borderBottom: '1px solid var(--border-card)' }}>
           <Logo size="sm" showText={false} />
           <div>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', fontSize: '18px', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.05 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', fontSize: '18px', fontWeight: 800, color: 'var(--text-strong)', lineHeight: 1.05 }}>
               <span>Hair</span>
-              <span style={{ color: '#F6C926' }}>Mart</span>
+              <span style={{ color: 'var(--gold-highlight)' }}>Mart</span>
             </div>
-            <div style={{ fontFamily: "'Playfair Display', Georgia, cursive", fontStyle: 'italic', fontSize: '11.5px', color: '#F6C926', lineHeight: 1, marginTop: '1px' }}>
+            <div style={{ fontFamily: "'Playfair Display', Georgia, cursive", fontStyle: 'italic', fontSize: '11.5px', color: 'var(--gold-highlight)', lineHeight: 1, marginTop: '1px' }}>
               Studio
             </div>
-            <div style={{ fontSize: '7.5px', color: 'rgba(255,255,255,0.7)', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', marginTop: '2px' }}>
+            <div style={{ fontSize: '7.5px', color: 'var(--text-secondary)', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', marginTop: '2px' }}>
               UNISEX SALON &bull; ADMIN
             </div>
           </div>
@@ -192,7 +193,7 @@ export default function AdminLayout({
           </div>
         ))}
 
-        <div style={{ marginTop: 'auto', paddingTop: 'var(--space-6)', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+        <div style={{ marginTop: 'auto', paddingTop: 'var(--space-6)', borderTop: '1px solid var(--border-card)' }}>
           <Link
             href="/"
             target="_blank"
@@ -242,6 +243,8 @@ export default function AdminLayout({
               </div>
             )}
 
+            <ThemeToggle showLabel />
+
 
             {/* Admin User Profile with Dropdown */}
             <div style={{ position: 'relative' }}>
@@ -277,19 +280,19 @@ export default function AdminLayout({
                     right: 0,
                     top: 'calc(100% + 8px)',
                     width: '220px',
-                    background: '#111520',
-                    border: '1px solid rgba(246, 201, 38, 0.25)',
+                    background: 'var(--surface-card-alt)',
+                    border: '1px solid var(--border-gold)',
                     borderRadius: '10px',
-                    boxShadow: '0 12px 32px rgba(0,0,0,0.7)',
+                    boxShadow: 'var(--shadow-lg)',
                     padding: '8px 0',
                     zIndex: 200,
                   }}
                 >
-                  <div style={{ padding: '10px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#FFF' }}>
+                  <div style={{ padding: '10px 14px', borderBottom: '1px solid var(--border-card)' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-strong)' }}>
                       {adminUser?.name || 'Salon Admin'}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--gold-400)', marginTop: '1px' }}>
+                    <div style={{ fontSize: '11px', color: 'var(--text-accent)', marginTop: '1px' }}>
                       ID: {adminUser?.email || 'admin'}
                     </div>
                   </div>
@@ -329,7 +332,7 @@ export default function AdminLayout({
                       border: 'none',
                       textAlign: 'left',
                       cursor: 'pointer',
-                      borderTop: '1px solid rgba(255,255,255,0.06)',
+                      borderTop: '1px solid var(--border-subtle-line)',
                     }}
                   >
                     <span>🚪</span>

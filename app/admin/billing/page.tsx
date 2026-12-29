@@ -263,6 +263,9 @@ function getServiceImage(name: string, index: number = 0): string {
   return optimizeImageUrl(img);
 }
 
+const MEN_CATEGORIES_STORAGE_KEY = 'hairmart_pos_men_categories';
+const WOMEN_CATEGORIES_STORAGE_KEY = 'hairmart_pos_women_categories';
+
 const MEN_CATEGORIES = [
   'All',
   'Hair Cut & Shave',
@@ -291,9 +294,41 @@ const WOMEN_CATEGORIES = [
   'Packages',
 ];
 
+function mergeCategoryOrder(saved: unknown, defaults: string[]): string[] {
+  if (!Array.isArray(saved)) return defaults;
+  const valid = new Set(defaults);
+  const seen = new Set<string>();
+  const merged: string[] = [];
+  for (const item of saved) {
+    if (typeof item === 'string' && valid.has(item) && !seen.has(item)) {
+      seen.add(item);
+      merged.push(item);
+    }
+  }
+  for (const item of defaults) {
+    if (!seen.has(item)) {
+      seen.add(item);
+      merged.push(item);
+    }
+  }
+  return merged;
+}
+
 export default function AdminBillingPOSPage() {
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [posSection, setPosSection] = useState<'men' | 'women'>('men');
+  const [menCategories, setMenCategories] = useState<string[]>(MEN_CATEGORIES);
+  const [womenCategories, setWomenCategories] = useState<string[]>(WOMEN_CATEGORIES);
+  const [draggingCategory, setDraggingCategory] = useState<string | null>(null);
+  const [dropTargetCategory, setDropTargetCategory] = useState<string | null>(null);
+
+  const categoryTabsRef = useRef<HTMLDivElement>(null);
+  const dragPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dragStartPosRef = useRef<{ x: number; y: number } | null>(null);
+  const activeDragCatRef = useRef<string | null>(null);
+  const dropTargetCatRef = useRef<string | null>(null);
+  const suppressNextCatClickRef = useRef(false);
+  const posSectionRef = useRef<'men' | 'women'>('men');
 
   // Service Management Modal state
   const [showServiceManager, setShowServiceManager] = useState(false);
@@ -691,7 +726,183 @@ export default function AdminBillingPOSPage() {
   const activeSectionServices = posSection === 'men' ? menServices : womenServices;
   const otherSectionServices = posSection === 'men' ? womenServices : menServices;
 
-  const currentCategories = posSection === 'men' ? MEN_CATEGORIES : WOMEN_CATEGORIES;
+  const currentCategories = posSection === 'men' ? menCategories : womenCategories;
+
+  useEffect(() => {
+    posSectionRef.current = posSection;
+  }, [posSection]);
+
+  // Restore saved category tab display order per salon section
+  useEffect(() => {
+    try {
+      const savedMen = localStorage.getItem(MEN_CATEGORIES_STORAGE_KEY);
+      if (savedMen) setMenCategories(mergeCategoryOrder(JSON.parse(savedMen), MEN_CATEGORIES));
+      const savedWomen = localStorage.getItem(WOMEN_CATEGORIES_STORAGE_KEY);
+      if (savedWomen) setWomenCategories(mergeCategoryOrder(JSON.parse(savedWomen), WOMEN_CATEGORIES));
+    } catch {
+      // Ignore malformed stored order and use defaults
+    }
+  }, []);
+
+  // Global pointer & touch handlers for long-press category drag-and-drop
+  useEffect(() => {
+    const clearPressTimer = () => {
+      if (dragPressTimerRef.current) {
+        clearTimeout(dragPressTimerRef.current);
+        dragPressTimerRef.current = null;
+      }
+    };
+
+    const resetDragState = () => {
+      clearPressTimer();
+      dragStartPosRef.current = null;
+      activeDragCatRef.current = null;
+      dropTargetCatRef.current = null;
+      setDraggingCategory(null);
+      setDropTargetCategory(null);
+    };
+
+    const findTargetCategoryAtPoint = (clientX: number, clientY: number): string | null => {
+      const container = categoryTabsRef.current;
+      if (!container) return null;
+
+      // Auto-scroll horizontal container when pointer is near left/right edge
+      const containerRect = container.getBoundingClientRect();
+      if (container.scrollWidth > container.clientWidth) {
+        if (clientX < containerRect.left + 36) {
+          container.scrollLeft -= 14;
+        } else if (clientX > containerRect.right - 36) {
+          container.scrollLeft += 14;
+        }
+      }
+
+      const buttons = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-category]'));
+      if (buttons.length === 0) return null;
+
+      // Exact/padded box hit test first so slight vertical drift doesn't drop target
+      for (const btn of buttons) {
+        const rect = btn.getBoundingClientRect();
+        if (
+          clientX >= rect.left - 4 &&
+          clientX <= rect.right + 4 &&
+          clientY >= rect.top - 22 &&
+          clientY <= rect.bottom + 22
+        ) {
+          return btn.dataset.category || null;
+        }
+      }
+
+      // Fallback: nearest tab center (works for both horizontal & wrapped rows)
+      let closestCat: string | null = null;
+      let minDist = Infinity;
+      for (const btn of buttons) {
+        const rect = btn.getBoundingClientRect();
+        const cx = (rect.left + rect.right) / 2;
+        const cy = (rect.top + rect.bottom) / 2;
+        const dist = Math.hypot(clientX - cx, clientY - cy);
+        if (dist < minDist) {
+          minDist = dist;
+          closestCat = btn.dataset.category || null;
+        }
+      }
+      return closestCat;
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (activeDragCatRef.current) {
+        const target = findTargetCategoryAtPoint(e.clientX, e.clientY);
+        if (target && target !== dropTargetCatRef.current) {
+          dropTargetCatRef.current = target;
+          setDropTargetCategory(target);
+        }
+        return;
+      }
+
+      if (dragPressTimerRef.current && dragStartPosRef.current) {
+        const dx = e.clientX - dragStartPosRef.current.x;
+        const dy = e.clientY - dragStartPosRef.current.y;
+        if (Math.hypot(dx, dy) > 8) {
+          clearPressTimer();
+          dragStartPosRef.current = null;
+        }
+      }
+    };
+
+    const finishDrag = () => {
+      const fromCat = activeDragCatRef.current;
+      const toCat = dropTargetCatRef.current;
+
+      if (fromCat && toCat && fromCat !== toCat) {
+        const isMen = posSectionRef.current === 'men';
+        const setter = isMen ? setMenCategories : setWomenCategories;
+        const storageKey = isMen ? MEN_CATEGORIES_STORAGE_KEY : WOMEN_CATEGORIES_STORAGE_KEY;
+        setter((prev) => {
+          const fromIdx = prev.indexOf(fromCat);
+          const toIdx = prev.indexOf(toCat);
+          if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return prev;
+          const next = [...prev];
+          const [moved] = next.splice(fromIdx, 1);
+          next.splice(toIdx, 0, moved);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(next));
+          } catch {
+            // Ignore storage quota errors
+          }
+          return next;
+        });
+      }
+
+      if (fromCat) {
+        setTimeout(() => {
+          suppressNextCatClickRef.current = false;
+        }, 80);
+      }
+      resetDragState();
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (activeDragCatRef.current && e.cancelable) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', resetDragState);
+    window.addEventListener('touchmove', handleTouchMove, { passive: false });
+
+    return () => {
+      clearPressTimer();
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', resetDragState);
+      window.removeEventListener('touchmove', handleTouchMove);
+    };
+  }, []);
+
+  const handleCategoryPointerDown = (cat: string, e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (dragPressTimerRef.current) {
+      clearTimeout(dragPressTimerRef.current);
+      dragPressTimerRef.current = null;
+    }
+    dragStartPosRef.current = { x: e.clientX, y: e.clientY };
+    dragPressTimerRef.current = setTimeout(() => {
+      dragPressTimerRef.current = null;
+      activeDragCatRef.current = cat;
+      dropTargetCatRef.current = cat;
+      suppressNextCatClickRef.current = true;
+      setDraggingCategory(cat);
+      setDropTargetCategory(cat);
+      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+        try {
+          navigator.vibrate(20);
+        } catch {
+          // Ignore unsupported vibration calls
+        }
+      }
+    }, 380);
+  };
 
   // Filtered services
   const filteredServices = activeSectionServices.filter((s) => {
@@ -1475,7 +1686,7 @@ export default function AdminBillingPOSPage() {
       {/* POS Top Utility Bar: Quick Reprint & Previous Bills & Hardware Status */}
       <div
         style={{
-          background: 'linear-gradient(135deg, rgba(20, 24, 33, 0.95), rgba(13, 17, 26, 0.95))',
+          background: 'var(--surface-topbar-bar)',
           border: '1px solid rgba(212, 175, 55, 0.22)',
           borderRadius: '8px',
           padding: '6px 10px',
@@ -1495,7 +1706,7 @@ export default function AdminBillingPOSPage() {
             style={{
               background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.08))',
               border: '1px solid rgba(34, 197, 94, 0.5)',
-              color: '#4ADE80',
+              color: 'var(--semantic-green)',
               padding: '5px 10px',
               borderRadius: '6px',
               fontWeight: 700,
@@ -1557,7 +1768,7 @@ export default function AdminBillingPOSPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-            <h2 style={{ fontSize: '13px', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+            <h2 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
               {posSection === 'men' ? "Men's Services Catalogue" : "Women's Services Catalogue"}
             </h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1570,7 +1781,7 @@ export default function AdminBillingPOSPage() {
                 style={{
                   background: 'rgba(212, 175, 55, 0.15)',
                   border: '1px solid rgba(212, 175, 55, 0.4)',
-                  color: 'var(--gold-400)',
+                  color: 'var(--text-accent)',
                   padding: '4px 10px',
                   borderRadius: '6px',
                   fontSize: '11px',
@@ -1593,7 +1804,7 @@ export default function AdminBillingPOSPage() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                background: '#090B10',
+                background: 'var(--surface-input)',
                 border: serviceSearch.trim()
                   ? '1px solid var(--gold-400)'
                   : '1px solid rgba(212, 175, 55, 0.28)',
@@ -1616,7 +1827,7 @@ export default function AdminBillingPOSPage() {
                   width: '100%',
                   background: 'transparent',
                   border: 'none',
-                  color: '#FFFFFF',
+                  color: 'var(--text-strong)',
                   padding: '7px 0',
                   fontSize: '12px',
                   outline: 'none',
@@ -1628,7 +1839,7 @@ export default function AdminBillingPOSPage() {
                     style={{
                       fontSize: '10px',
                       background: 'rgba(212, 175, 55, 0.2)',
-                      color: 'var(--gold-300)',
+                      color: 'var(--text-accent)',
                       padding: '2px 6px',
                       borderRadius: '4px',
                       fontWeight: 600,
@@ -1641,9 +1852,9 @@ export default function AdminBillingPOSPage() {
                     type="button"
                     onClick={() => setServiceSearch('')}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.12)',
+                      background: 'var(--surface-pill-strong)',
                       border: 'none',
-                      color: '#E2E8F0',
+                      color: 'var(--text-body)',
                       borderRadius: '50%',
                       width: '18px',
                       height: '18px',
@@ -1663,21 +1874,42 @@ export default function AdminBillingPOSPage() {
             </div>
           </div>
 
-          {/* Subcategory Tabs */}
-          <div className="pos-category-tabs">
-            {currentCategories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`pos-tab-btn ${selectedCategory === cat && !serviceSearch.trim() ? 'active' : ''}`}
-                onClick={() => {
-                  setSelectedCategory(cat);
-                  setServiceSearch('');
-                }}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Subcategory Tabs (long-press any tab to drag & reorder) */}
+          <div
+            ref={categoryTabsRef}
+            className={`pos-category-tabs ${draggingCategory ? 'is-reordering' : ''}`}
+          >
+            {currentCategories.map((cat) => {
+              const isDragging = draggingCategory === cat;
+              const isDropTarget = Boolean(
+                draggingCategory && dropTargetCategory === cat && draggingCategory !== cat
+              );
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  data-category={cat}
+                  title="Tap to filter • Press & hold to drag and reorder"
+                  className={`pos-tab-btn ${selectedCategory === cat && !serviceSearch.trim() ? 'active' : ''} ${isDragging ? 'is-dragging' : ''} ${isDropTarget ? 'is-drop-target' : ''}`}
+                  onPointerDown={(e) => handleCategoryPointerDown(cat, e)}
+                  onContextMenu={(e) => {
+                    if (activeDragCatRef.current || dragPressTimerRef.current) {
+                      e.preventDefault();
+                    }
+                  }}
+                  onClick={() => {
+                    if (suppressNextCatClickRef.current) {
+                      suppressNextCatClickRef.current = false;
+                      return;
+                    }
+                    setSelectedCategory(cat);
+                    setServiceSearch('');
+                  }}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
 
           {/* Service Image Cards Grid */}
@@ -1733,14 +1965,14 @@ export default function AdminBillingPOSPage() {
               style={{
                 padding: '28px 16px',
                 textAlign: 'center',
-                background: 'rgba(15, 19, 29, 0.7)',
+                background: 'var(--surface-card)',
                 border: '1px dashed rgba(212, 175, 55, 0.25)',
                 borderRadius: '8px',
                 margin: '8px 0',
               }}
             >
               <div style={{ fontSize: '26px', marginBottom: '6px' }}>🔍</div>
-              <div style={{ color: '#FFFFFF', fontSize: '13px', fontWeight: 600 }}>
+              <div style={{ color: 'var(--text-strong)', fontSize: '13px', fontWeight: 600 }}>
                 {serviceSearch.trim()
                   ? `No services found matching "${serviceSearch}" in ${posSection === 'men' ? "Men's Catalogue" : "Women's Catalogue"}`
                   : 'No services available in this category'}
@@ -1753,7 +1985,7 @@ export default function AdminBillingPOSPage() {
                     style={{
                       background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.1))',
                       border: '1px solid var(--gold-400)',
-                      color: 'var(--gold-300)',
+                      color: 'var(--text-accent)',
                       padding: '6px 14px',
                       borderRadius: '6px',
                       fontSize: '11.5px',
@@ -1775,9 +2007,9 @@ export default function AdminBillingPOSPage() {
                     type="button"
                     onClick={() => setServiceSearch('')}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.08)',
-                      border: '1px solid rgba(255, 255, 255, 0.15)',
-                      color: '#CBD5E1',
+                      background: 'var(--surface-pill)',
+                      border: '1px solid var(--border-input)',
+                      color: 'var(--text-soft)',
                       padding: '4px 12px',
                       borderRadius: '4px',
                       fontSize: '11px',
@@ -1954,9 +2186,9 @@ export default function AdminBillingPOSPage() {
                     type="button"
                     onClick={() => openReprintModal()}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.06)',
-                      border: '1px solid rgba(255, 255, 255, 0.15)',
-                      color: '#E2E8F0',
+                      background: 'var(--surface-pill)',
+                      border: '1px solid var(--border-input)',
+                      color: 'var(--text-body)',
                       fontSize: '11px',
                       padding: '4px 8px',
                       borderRadius: '4px',
@@ -1986,7 +2218,7 @@ export default function AdminBillingPOSPage() {
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    background: '#090B10',
+                    background: 'var(--surface-input)',
                     border: '1px solid rgba(212, 175, 55, 0.25)',
                     borderRadius: '6px',
                     padding: '0 10px',
@@ -2006,7 +2238,7 @@ export default function AdminBillingPOSPage() {
                       width: '100%',
                       background: 'transparent',
                       border: 'none',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '8px 0',
                       fontSize: '12.5px',
                       outline: 'none',
@@ -2034,14 +2266,14 @@ export default function AdminBillingPOSPage() {
                       top: '100%',
                       left: 0,
                       right: 0,
-                      background: '#121723',
+                      background: 'var(--surface-panel)',
                       border: '1px solid rgba(212, 175, 55, 0.3)',
                       borderRadius: '6px',
                       marginTop: '4px',
                       zIndex: 60,
                       maxHeight: '200px',
                       overflowY: 'auto',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.85)',
+                      boxShadow: 'var(--shadow-lg)',
                     }}
                   >
                     {filteredCustomers.length > 0 ? (
@@ -2051,7 +2283,7 @@ export default function AdminBillingPOSPage() {
                           onClick={() => handleSelectCustomer(c)}
                           style={{
                             padding: '8px 12px',
-                            borderBottom: '1px solid rgba(255,255,255,0.06)',
+                            borderBottom: '1px solid var(--border-subtle-line)',
                             cursor: 'pointer',
                             display: 'flex',
                             justifyContent: 'space-between',
@@ -2059,7 +2291,7 @@ export default function AdminBillingPOSPage() {
                           }}
                         >
                           <div>
-                            <div style={{ fontWeight: 600, color: '#FFF', fontSize: '12.5px' }}>{c.name}</div>
+                            <div style={{ fontWeight: 600, color: 'var(--text-strong)', fontSize: '12.5px' }}>{c.name}</div>
                             <div style={{ fontSize: '11px', color: 'var(--gold-400)', fontVariantNumeric: 'tabular-nums' }}>
                               📞 {c.phone}
                             </div>
@@ -2120,9 +2352,9 @@ export default function AdminBillingPOSPage() {
               {/* Active Client Pill */}
               <div
                 style={{
-                  background: isWalkInAnonymous ? 'rgba(255, 255, 255, 0.04)' : 'rgba(212, 175, 55, 0.08)',
+                  background: isWalkInAnonymous ? 'var(--surface-subtle)' : 'rgba(212, 175, 55, 0.08)',
                   border: isWalkInAnonymous
-                    ? '1px solid rgba(255, 255, 255, 0.1)'
+                    ? '1px solid var(--border-input)'
                     : '1px solid rgba(212, 175, 55, 0.25)',
                   borderRadius: '6px',
                   padding: '8px 10px',
@@ -2137,8 +2369,8 @@ export default function AdminBillingPOSPage() {
                       width: '26px',
                       height: '26px',
                       borderRadius: '50%',
-                      background: isWalkInAnonymous ? '#222734' : 'var(--gold-500)',
-                      color: isWalkInAnonymous ? '#AAA' : '#0A0D14',
+                      background: isWalkInAnonymous ? 'var(--surface-avatar)' : 'var(--gold-500)',
+                      color: isWalkInAnonymous ? 'var(--text-dim)' : '#0A0D14',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -2154,7 +2386,7 @@ export default function AdminBillingPOSPage() {
                       style={{
                         fontSize: '12.5px',
                         fontWeight: 600,
-                        color: '#FFF',
+                        color: 'var(--text-strong)',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -2184,8 +2416,8 @@ export default function AdminBillingPOSPage() {
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
-                    background: isWalkInAnonymous ? 'rgba(255,255,255,0.08)' : 'rgba(212, 175, 55, 0.2)',
-                    color: isWalkInAnonymous ? '#BBB' : 'var(--gold-400)',
+                    background: isWalkInAnonymous ? 'var(--surface-pill)' : 'rgba(212, 175, 55, 0.2)',
+                    color: isWalkInAnonymous ? 'var(--text-dim)' : 'var(--text-accent)',
                   }}
                 >
                   {isWalkInAnonymous ? 'ANONYMOUS' : selectedCustomer.status || 'CLIENT'}
@@ -2314,9 +2546,9 @@ export default function AdminBillingPOSPage() {
                           fontSize: '11px',
                           borderRadius: '4px',
                           border: '1px solid',
-                          borderColor: isSelected ? 'var(--gold-400)' : 'rgba(255,255,255,0.12)',
-                          background: isSelected ? 'rgba(212,175,55,0.22)' : 'rgba(255,255,255,0.03)',
-                          color: isSelected ? '#FFFFFF' : 'var(--text-secondary)',
+                          borderColor: isSelected ? 'var(--gold-400)' : 'var(--border-input)',
+                          background: isSelected ? 'rgba(212,175,55,0.22)' : 'var(--surface-subtle)',
+                          color: isSelected ? 'var(--text-strong)' : 'var(--text-secondary)',
                           cursor: 'pointer',
                           fontWeight: isSelected ? 700 : 500,
                           transition: 'all 0.15s ease',
@@ -2334,9 +2566,9 @@ export default function AdminBillingPOSPage() {
                       fontSize: '11px',
                       borderRadius: '4px',
                       border: '1px solid',
-                      borderColor: isCustomGst ? 'var(--gold-400)' : 'rgba(255,255,255,0.12)',
-                      background: isCustomGst ? 'rgba(212,175,55,0.22)' : 'rgba(255,255,255,0.03)',
-                      color: isCustomGst ? '#FFFFFF' : 'var(--text-secondary)',
+                      borderColor: isCustomGst ? 'var(--gold-400)' : 'var(--border-input)',
+                      background: isCustomGst ? 'rgba(212,175,55,0.22)' : 'var(--surface-subtle)',
+                      color: isCustomGst ? 'var(--text-strong)' : 'var(--text-secondary)',
                       cursor: 'pointer',
                       fontWeight: isCustomGst ? 700 : 500,
                       transition: 'all 0.15s ease',
@@ -2363,7 +2595,7 @@ export default function AdminBillingPOSPage() {
                       className="pos-discount-input"
                       style={{ width: '60px' }}
                     />
-                    <span style={{ fontSize: '12px', color: '#FFF' }}>%</span>
+                    <span style={{ fontSize: '12px', color: 'var(--text-strong)' }}>%</span>
                   </div>
                 )}
               </div>
@@ -2431,7 +2663,7 @@ export default function AdminBillingPOSPage() {
                   ←
                 </button>
                 <div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                     Generate Bill
                   </h3>
                   <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -2637,7 +2869,7 @@ export default function AdminBillingPOSPage() {
 
                 <div
                   style={{
-                    background: '#0D111A',
+                    background: 'var(--surface-input-alt)',
                     border: '1px solid rgba(246, 201, 38, 0.25)',
                     borderRadius: '10px',
                     padding: '14px',
@@ -2660,10 +2892,10 @@ export default function AdminBillingPOSPage() {
                         🖨️
                       </div>
                       <div>
-                        <div style={{ fontSize: '13px', fontWeight: 700, color: '#FFF' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-strong)' }}>
                           {printerDeviceName}
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: printerStatus !== 'ready' ? '#4ADE80' : 'var(--gold-400)', marginTop: '2px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: printerStatus !== 'ready' ? 'var(--semantic-green)' : 'var(--text-accent)', marginTop: '2px' }}>
                           <span
                             style={{
                               width: '7px',
@@ -2695,7 +2927,7 @@ export default function AdminBillingPOSPage() {
                   </div>
 
                   {/* Connect Buttons */}
-                  <div style={{ display: 'flex', gap: '8px', paddingTop: '8px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                  <div style={{ display: 'flex', gap: '8px', paddingTop: '8px', borderTop: '1px solid var(--border-subtle-line)' }}>
                     <button
                       type="button"
                       disabled={connectingPrinter}
@@ -2710,7 +2942,7 @@ export default function AdminBillingPOSPage() {
                         justifyContent: 'center',
                         gap: '4px',
                         background: printerStatus === 'bluetooth' ? 'rgba(34,197,94,0.1)' : 'transparent',
-                        borderColor: printerStatus === 'bluetooth' ? '#22C55E' : 'rgba(255,255,255,0.15)',
+                        borderColor: printerStatus === 'bluetooth' ? '#22C55E' : 'var(--border-input)',
                       }}
                     >
                       <span>📶</span>
@@ -2731,7 +2963,7 @@ export default function AdminBillingPOSPage() {
                         justifyContent: 'center',
                         gap: '4px',
                         background: printerStatus === 'serial' ? 'rgba(34,197,94,0.1)' : 'transparent',
-                        borderColor: printerStatus === 'serial' ? '#22C55E' : 'rgba(255,255,255,0.15)',
+                        borderColor: printerStatus === 'serial' ? '#22C55E' : 'var(--border-input)',
                       }}
                     >
                       <span>🔌</span>
@@ -2740,7 +2972,7 @@ export default function AdminBillingPOSPage() {
                   </div>
 
                   {printerNotice && (
-                    <div style={{ marginTop: '8px', fontSize: '11px', color: 'var(--gold-300)', textAlign: 'center' }}>
+                    <div style={{ marginTop: '8px', fontSize: '11px', color: 'var(--text-accent)', textAlign: 'center' }}>
                       ℹ️ {printerNotice}
                     </div>
                   )}
@@ -2756,7 +2988,7 @@ export default function AdminBillingPOSPage() {
                     placeholder="Add any notes..."
                     value={billNotes}
                     onChange={(e) => setBillNotes(e.target.value)}
-                    style={{ width: '100%', background: '#111520', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', color: '#FFF', padding: '10px', fontSize: '13px', resize: 'none' }}
+                    style={{ width: '100%', background: 'var(--surface-card-alt)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px', fontSize: '13px', resize: 'none' }}
                   />
                 </div>
 
@@ -2793,13 +3025,13 @@ export default function AdminBillingPOSPage() {
          ═══════════════════════════════════════════════════════════════ */}
       {showNewClientModal && (
         <div className="thermal-modal-backdrop">
-          <div style={{ background: '#0E121B', border: '1px solid rgba(212, 175, 55, 0.3)', borderRadius: '12px', width: '100%', maxWidth: '420px', padding: '24px' }}>
+          <div style={{ background: 'var(--surface-card)', border: '1px solid rgba(212, 175, 55, 0.3)', borderRadius: '12px', width: '100%', maxWidth: '420px', padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                   + New Client for Billing
                 </h3>
-                <div style={{ fontSize: '11.5px', color: 'var(--gold-400)', marginTop: '2px' }}>
+                <div style={{ fontSize: '11.5px', color: 'var(--text-accent)', marginTop: '2px' }}>
                   Contact number is enough to proceed
                 </div>
               </div>
@@ -2814,8 +3046,8 @@ export default function AdminBillingPOSPage() {
 
             <form onSubmit={handleCreateNewClient}>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '12px', color: '#FFF', fontWeight: 600, marginBottom: '4px' }}>
-                  Contact Number * <span style={{ fontSize: '11px', color: 'var(--gold-400)' }}>(Required)</span>
+                <label style={{ display: 'block', fontSize: '12px', color: 'var(--text-strong)', fontWeight: 600, marginBottom: '4px' }}>
+                  Contact Number * <span style={{ fontSize: '11px', color: 'var(--text-accent)' }}>(Required)</span>
                 </label>
                 <input
                   type="tel"
@@ -2826,10 +3058,10 @@ export default function AdminBillingPOSPage() {
                   onChange={(e) => setNewClientForm({ ...newClientForm, phone: e.target.value, whatsapp: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
+                    background: 'var(--surface-panel)',
                     border: '1px solid rgba(212, 175, 55, 0.4)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '11px 12px',
                     fontSize: '14px',
                     fontWeight: 600,
@@ -2848,7 +3080,7 @@ export default function AdminBillingPOSPage() {
                   placeholder="Optional (e.g. Rahul)"
                   value={newClientForm.name}
                   onChange={(e) => setNewClientForm({ ...newClientForm, name: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -2861,7 +3093,7 @@ export default function AdminBillingPOSPage() {
                   placeholder="Preferences, skin sensitivity, etc."
                   value={newClientForm.notes}
                   onChange={(e) => setNewClientForm({ ...newClientForm, notes: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
                 />
               </div>
 
@@ -2903,7 +3135,7 @@ export default function AdminBillingPOSPage() {
         >
           <div
             style={{
-              background: '#0E131E',
+              background: 'var(--surface-modal)',
               border: '1px solid rgba(212,175,55,0.3)',
               borderRadius: '16px',
               width: '100%',
@@ -2919,14 +3151,14 @@ export default function AdminBillingPOSPage() {
             <div
               style={{
                 padding: '18px 22px',
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
+                borderBottom: '1px solid var(--border-subtle-line)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
               }}
             >
               <div>
-                <h2 style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                <h2 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                   ✏️ Manage Services
                 </h2>
                 <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '4px 0 0' }}>
@@ -2969,9 +3201,9 @@ export default function AdminBillingPOSPage() {
                             fontSize: '12px',
                             fontWeight: 600,
                             cursor: 'pointer',
-                            border: serviceManagerFilter === f ? '1px solid var(--gold-400)' : '1px solid rgba(255,255,255,0.1)',
+                            border: serviceManagerFilter === f ? '1px solid var(--gold-400)' : '1px solid var(--border-input)',
                             background: serviceManagerFilter === f ? 'rgba(212,175,55,0.15)' : 'transparent',
-                            color: serviceManagerFilter === f ? 'var(--gold-400)' : 'var(--text-secondary)',
+                            color: serviceManagerFilter === f ? 'var(--text-accent)' : 'var(--text-secondary)',
                             transition: 'all 0.2s',
                           }}
                         >
@@ -2996,10 +3228,10 @@ export default function AdminBillingPOSPage() {
                           position: 'relative',
                           display: 'flex',
                           alignItems: 'center',
-                          background: 'rgba(255, 255, 255, 0.05)',
+                          background: 'var(--surface-input)',
                           border: serviceManagerSearch.trim()
                             ? '1px solid var(--gold-400)'
-                            : '1px solid rgba(255, 255, 255, 0.12)',
+                            : '1px solid var(--border-input)',
                           borderRadius: '8px',
                           padding: '0 10px',
                           width: '100%',
@@ -3025,7 +3257,7 @@ export default function AdminBillingPOSPage() {
                           style={{
                             background: 'transparent',
                             border: 'none',
-                            color: '#FFF',
+                            color: 'var(--text-strong)',
                             padding: '6px 0',
                             fontSize: '12px',
                             outline: 'none',
@@ -3037,9 +3269,9 @@ export default function AdminBillingPOSPage() {
                             type="button"
                             onClick={() => setServiceManagerSearch('')}
                             style={{
-                              background: 'rgba(255, 255, 255, 0.12)',
+                              background: 'var(--surface-pill-strong)',
                               border: 'none',
-                              color: '#CBD5E1',
+                              color: 'var(--text-soft)',
                               borderRadius: '50%',
                               width: '16px',
                               height: '16px',
@@ -3082,7 +3314,7 @@ export default function AdminBillingPOSPage() {
                   </div>
 
                   {/* Services Table */}
-                  <div style={{ border: '1px solid rgba(255,255,255,0.06)', borderRadius: '10px', overflow: 'hidden' }}>
+                  <div style={{ border: '1px solid var(--border-subtle-line)', borderRadius: '10px', overflow: 'hidden' }}>
                     {/* Table Header */}
                     <div
                       style={{
@@ -3090,8 +3322,8 @@ export default function AdminBillingPOSPage() {
                         gridTemplateColumns: '1fr 100px 80px 120px',
                         gap: '8px',
                         padding: '10px 14px',
-                        background: 'rgba(255,255,255,0.03)',
-                        borderBottom: '1px solid rgba(255,255,255,0.06)',
+                        background: 'var(--surface-subtle)',
+                        borderBottom: '1px solid var(--border-subtle-line)',
                         fontSize: '11px',
                         fontWeight: 700,
                         color: 'var(--text-muted)',
@@ -3123,12 +3355,12 @@ export default function AdminBillingPOSPage() {
                               gap: '8px',
                               padding: '10px 14px',
                               alignItems: 'center',
-                              borderBottom: '1px solid rgba(255,255,255,0.04)',
+                              borderBottom: '1px solid var(--border-faint)',
                               transition: 'background 0.15s',
                             }}
                           >
                             <div>
-                              <div style={{ fontSize: '13px', fontWeight: 600, color: '#FFF' }}>{s.name}</div>
+                              <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-strong)' }}>{s.name}</div>
                               {s.duration && (
                                 <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{s.duration} mins</div>
                               )}
@@ -3145,7 +3377,7 @@ export default function AdminBillingPOSPage() {
                                 style={{
                                   background: 'rgba(59,130,246,0.15)',
                                   border: '1px solid rgba(59,130,246,0.3)',
-                                  color: '#60A5FA',
+                                  color: 'var(--semantic-blue)',
                                   padding: '5px 10px',
                                   borderRadius: '6px',
                                   fontSize: '11px',
@@ -3161,7 +3393,7 @@ export default function AdminBillingPOSPage() {
                                 style={{
                                   background: 'rgba(239,68,68,0.12)',
                                   border: '1px solid rgba(239,68,68,0.3)',
-                                  color: '#F87171',
+                                  color: 'var(--semantic-red)',
                                   padding: '5px 10px',
                                   borderRadius: '6px',
                                   fontSize: '11px',
@@ -3186,8 +3418,8 @@ export default function AdminBillingPOSPage() {
                       type="button"
                       onClick={() => setServiceFormMode('list')}
                       style={{
-                        background: 'rgba(255,255,255,0.06)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        background: 'var(--surface-pill)',
+                        border: '1px solid var(--border-input)',
                         color: 'var(--text-secondary)',
                         padding: '6px 12px',
                         borderRadius: '6px',
@@ -3197,7 +3429,7 @@ export default function AdminBillingPOSPage() {
                     >
                       ← Back
                     </button>
-                    <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                    <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                       {serviceFormMode === 'add' ? '+ Add New Service' : `Edit: ${editingService?.name}`}
                     </h3>
                   </div>
@@ -3205,7 +3437,7 @@ export default function AdminBillingPOSPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                     {/* Service Name */}
                     <div>
-                      <label style={{ display: 'block', fontSize: '12px', color: '#FFF', fontWeight: 600, marginBottom: '4px' }}>
+                      <label style={{ display: 'block', fontSize: '12px', color: 'var(--text-strong)', fontWeight: 600, marginBottom: '4px' }}>
                         Service Name *
                       </label>
                       <input
@@ -3216,10 +3448,10 @@ export default function AdminBillingPOSPage() {
                         onChange={(e) => setServiceForm({ ...serviceForm, name: e.target.value })}
                         style={{
                           width: '100%',
-                          background: '#121723',
+                          background: 'var(--surface-panel)',
                           border: '1px solid rgba(212,175,55,0.4)',
                           borderRadius: '8px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '11px 14px',
                           fontSize: '14px',
                           fontWeight: 600,
@@ -3242,10 +3474,10 @@ export default function AdminBillingPOSPage() {
                           onChange={(e) => setServiceForm({ ...serviceForm, price: e.target.value })}
                           style={{
                             width: '100%',
-                            background: '#121723',
-                            border: '1px solid rgba(255,255,255,0.1)',
+                            background: 'var(--surface-panel)',
+                            border: '1px solid var(--border-input)',
                             borderRadius: '8px',
-                            color: '#FFF',
+                            color: 'var(--text-strong)',
                             padding: '11px 14px',
                             fontSize: '14px',
                           }}
@@ -3263,10 +3495,10 @@ export default function AdminBillingPOSPage() {
                           onChange={(e) => setServiceForm({ ...serviceForm, duration: e.target.value })}
                           style={{
                             width: '100%',
-                            background: '#121723',
-                            border: '1px solid rgba(255,255,255,0.1)',
+                            background: 'var(--surface-panel)',
+                            border: '1px solid var(--border-input)',
                             borderRadius: '8px',
-                            color: '#FFF',
+                            color: 'var(--text-strong)',
                             padding: '11px 14px',
                             fontSize: '14px',
                           }}
@@ -3290,9 +3522,9 @@ export default function AdminBillingPOSPage() {
                           style={{
                             padding: '9px 12px',
                             borderRadius: '8px',
-                            border: serviceFormSection === 'women' ? '2px solid #EC4899' : '1px solid rgba(255,255,255,0.1)',
-                            background: serviceFormSection === 'women' ? 'rgba(236,72,153,0.18)' : '#121723',
-                            color: serviceFormSection === 'women' ? '#F472B6' : '#9CA3AF',
+                            border: serviceFormSection === 'women' ? '2px solid #EC4899' : '1px solid var(--border-input)',
+                            background: serviceFormSection === 'women' ? 'rgba(236,72,153,0.18)' : 'var(--surface-panel)',
+                            color: serviceFormSection === 'women' ? 'var(--semantic-pink)' : 'var(--text-secondary)',
                             fontSize: '12.5px',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -3310,9 +3542,9 @@ export default function AdminBillingPOSPage() {
                           style={{
                             padding: '9px 12px',
                             borderRadius: '8px',
-                            border: serviceFormSection === 'men' ? '2px solid #3B82F6' : '1px solid rgba(255,255,255,0.1)',
-                            background: serviceFormSection === 'men' ? 'rgba(59,130,246,0.18)' : '#121723',
-                            color: serviceFormSection === 'men' ? '#60A5FA' : '#9CA3AF',
+                            border: serviceFormSection === 'men' ? '2px solid #3B82F6' : '1px solid var(--border-input)',
+                            background: serviceFormSection === 'men' ? 'rgba(59,130,246,0.18)' : 'var(--surface-panel)',
+                            color: serviceFormSection === 'men' ? 'var(--semantic-blue)' : 'var(--text-secondary)',
                             fontSize: '12.5px',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -3326,9 +3558,9 @@ export default function AdminBillingPOSPage() {
                           style={{
                             padding: '9px 12px',
                             borderRadius: '8px',
-                            border: serviceFormSection === 'unisex' ? '2px solid var(--gold-400)' : '1px solid rgba(255,255,255,0.1)',
-                            background: serviceFormSection === 'unisex' ? 'rgba(212,175,55,0.18)' : '#121723',
-                            color: serviceFormSection === 'unisex' ? 'var(--gold-400)' : '#9CA3AF',
+                            border: serviceFormSection === 'unisex' ? '2px solid var(--gold-400)' : '1px solid var(--border-input)',
+                            background: serviceFormSection === 'unisex' ? 'rgba(212,175,55,0.18)' : 'var(--surface-panel)',
+                            color: serviceFormSection === 'unisex' ? 'var(--text-accent)' : 'var(--text-secondary)',
                             fontSize: '12.5px',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -3349,10 +3581,10 @@ export default function AdminBillingPOSPage() {
                         onChange={(e) => setServiceForm({ ...serviceForm, categoryId: e.target.value })}
                         style={{
                           width: '100%',
-                          background: '#121723',
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          background: 'var(--surface-panel)',
+                          border: '1px solid var(--border-input)',
                           borderRadius: '8px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '11px 14px',
                           fontSize: '13px',
                         }}
@@ -3384,10 +3616,10 @@ export default function AdminBillingPOSPage() {
                         onChange={(e) => setServiceForm({ ...serviceForm, description: e.target.value })}
                         style={{
                           width: '100%',
-                          background: '#121723',
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          background: 'var(--surface-panel)',
+                          border: '1px solid var(--border-input)',
                           borderRadius: '8px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '11px 14px',
                           fontSize: '13px',
                           resize: 'none',
@@ -3409,7 +3641,7 @@ export default function AdminBillingPOSPage() {
                       />
                       <div
                         style={{
-                          background: '#121723',
+                          background: 'var(--surface-panel)',
                           border: '1px dashed rgba(212, 175, 55, 0.4)',
                           borderRadius: '8px',
                           padding: '12px',
@@ -3424,9 +3656,9 @@ export default function AdminBillingPOSPage() {
                             height: '64px',
                             borderRadius: '8px',
                             overflow: 'hidden',
-                            background: '#1A2130',
+                            background: 'var(--surface-elevated)',
                             flexShrink: 0,
-                            border: '1px solid rgba(255,255,255,0.1)',
+                            border: '1px solid var(--border-input)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -3497,8 +3729,8 @@ export default function AdminBillingPOSPage() {
                         onClick={() => setServiceFormMode('list')}
                         style={{
                           flex: 1,
-                          background: 'rgba(255,255,255,0.06)',
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          background: 'var(--surface-pill)',
+                          border: '1px solid var(--border-input)',
                           color: 'var(--text-secondary)',
                           padding: '12px',
                           borderRadius: '8px',
@@ -3557,7 +3789,7 @@ export default function AdminBillingPOSPage() {
         >
           <div
             style={{
-              background: '#0B0F17',
+              background: 'var(--surface-modal-dark)',
               border: '1px solid rgba(212, 175, 55, 0.35)',
               borderRadius: '16px',
               maxWidth: '880px',
@@ -3565,7 +3797,7 @@ export default function AdminBillingPOSPage() {
               maxHeight: '92vh',
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7)',
+              boxShadow: 'var(--shadow-lg)',
               overflow: 'hidden',
             }}
           >
@@ -3573,17 +3805,17 @@ export default function AdminBillingPOSPage() {
             <div
               style={{
                 padding: '20px 24px',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                borderBottom: '1px solid var(--border-subtle-line)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                background: '#0E131E',
+                background: 'var(--surface-modal)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <span style={{ fontSize: '24px' }}>🧾</span>
                 <div>
-                  <h2 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#FFF' }}>
+                  <h2 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: 'var(--text-strong)' }}>
                     Reprint Previous Bills &amp; Invoices
                   </h2>
                   <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
@@ -3596,9 +3828,9 @@ export default function AdminBillingPOSPage() {
                 type="button"
                 onClick={() => setShowReprintModal(false)}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.06)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#CBD5E1',
+                  background: 'var(--surface-pill)',
+                  border: '1px solid var(--border-input)',
+                  color: 'var(--text-soft)',
                   borderRadius: '8px',
                   width: '34px',
                   height: '34px',
@@ -3637,8 +3869,8 @@ export default function AdminBillingPOSPage() {
             <div
               style={{
                 padding: '16px 24px',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-                background: '#090D14',
+                borderBottom: '1px solid var(--border-subtle-line)',
+                background: 'var(--surface-input)',
                 display: 'flex',
                 gap: '12px',
                 flexWrap: 'wrap',
@@ -3661,11 +3893,11 @@ export default function AdminBillingPOSPage() {
                   }}
                   style={{
                     width: '100%',
-                    background: '#121723',
+                    background: 'var(--surface-panel)',
                     border: '1px solid rgba(212, 175, 55, 0.25)',
                     borderRadius: '8px',
                     padding: '10px 14px 10px 36px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     fontSize: '13px',
                     outline: 'none',
                   }}
@@ -3680,9 +3912,9 @@ export default function AdminBillingPOSPage() {
                     type="button"
                     onClick={() => setReprintFilter(tab)}
                     style={{
-                      background: reprintFilter === tab ? 'rgba(212, 175, 55, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                      border: `1px solid ${reprintFilter === tab ? 'var(--gold-400)' : 'rgba(255, 255, 255, 0.1)'}`,
-                      color: reprintFilter === tab ? 'var(--gold-400)' : '#CBD5E1',
+                      background: reprintFilter === tab ? 'rgba(212, 175, 55, 0.2)' : 'var(--surface-pill)',
+                      border: `1px solid ${reprintFilter === tab ? 'var(--gold-400)' : 'var(--border-input)'}`,
+                      color: reprintFilter === tab ? 'var(--text-accent)' : 'var(--text-soft)',
                       padding: '6px 14px',
                       borderRadius: '6px',
                       fontSize: '12px',
@@ -3715,7 +3947,7 @@ export default function AdminBillingPOSPage() {
               ) : reprintList.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
                   <div style={{ fontSize: '32px', marginBottom: '8px' }}>🧾</div>
-                  <div style={{ fontSize: '15px', fontWeight: 600, color: '#E2E8F0' }}>No bills found</div>
+                  <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-body)' }}>No bills found</div>
                   <div style={{ fontSize: '13px', marginTop: '4px' }}>
                     {reprintSearch ? `No invoices match "${reprintSearch}".` : 'No bills have been completed yet.'}
                   </div>
@@ -3739,8 +3971,8 @@ export default function AdminBillingPOSPage() {
                       <div
                         key={inv.id}
                         style={{
-                          background: '#121723',
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          background: 'var(--surface-panel)',
+                          border: '1px solid var(--border-card)',
                           borderRadius: '10px',
                           padding: '16px 18px',
                           display: 'flex',
@@ -3759,7 +3991,7 @@ export default function AdminBillingPOSPage() {
                                 fontFamily: 'monospace',
                                 fontWeight: 800,
                                 fontSize: '13px',
-                                color: 'var(--gold-400)',
+                                color: 'var(--text-accent)',
                                 background: 'rgba(212, 175, 55, 0.12)',
                                 padding: '2px 8px',
                                 borderRadius: '4px',
@@ -3776,8 +4008,8 @@ export default function AdminBillingPOSPage() {
                                   fontSize: '11px',
                                   padding: '2px 8px',
                                   borderRadius: '4px',
-                                  background: 'rgba(255, 255, 255, 0.06)',
-                                  color: '#CBD5E1',
+                                  background: 'var(--surface-pill)',
+                                  color: 'var(--text-soft)',
                                 }}
                               >
                                 🪑 {inv.chairName} ({inv.section || 'General'})
@@ -3786,7 +4018,7 @@ export default function AdminBillingPOSPage() {
                           </div>
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-                            <span style={{ fontWeight: 700, color: '#FFF', fontSize: '14px' }}>
+                            <span style={{ fontWeight: 700, color: 'var(--text-strong)', fontSize: '14px' }}>
                               👤 {printData.customerName}
                             </span>
                             {printData.customerPhone && (
@@ -3814,7 +4046,7 @@ export default function AdminBillingPOSPage() {
                         {/* Amount & Actions */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                           <div style={{ textAlign: 'right' }}>
-                            <div style={{ fontSize: '17px', fontWeight: 800, color: '#FFF' }}>
+                            <div style={{ fontSize: '17px', fontWeight: 800, color: 'var(--text-strong)' }}>
                               ₹{printData.total.toLocaleString('en-IN')}
                             </div>
                             <span
@@ -3872,9 +4104,9 @@ export default function AdminBillingPOSPage() {
                               type="button"
                               onClick={() => setPreviewBill(printData)}
                               style={{
-                                background: 'rgba(255, 255, 255, 0.06)',
-                                border: '1px solid rgba(255, 255, 255, 0.15)',
-                                color: '#CBD5E1',
+                                background: 'var(--surface-pill)',
+                                border: '1px solid var(--border-input)',
+                                color: 'var(--text-soft)',
                                 padding: '8px 10px',
                                 borderRadius: '6px',
                                 fontSize: '12px',
@@ -3893,7 +4125,7 @@ export default function AdminBillingPOSPage() {
                                 style={{
                                   background: 'rgba(34, 197, 94, 0.15)',
                                   border: '1px solid rgba(34, 197, 94, 0.35)',
-                                  color: '#4ADE80',
+                                  color: 'var(--semantic-green)',
                                   padding: '8px 10px',
                                   borderRadius: '6px',
                                   fontSize: '12px',
@@ -3916,8 +4148,8 @@ export default function AdminBillingPOSPage() {
             <div
               style={{
                 padding: '14px 24px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                background: '#0E131E',
+                borderTop: '1px solid var(--border-subtle-line)',
+                background: 'var(--surface-modal)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -3930,9 +4162,9 @@ export default function AdminBillingPOSPage() {
                 type="button"
                 onClick={() => setShowReprintModal(false)}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#FFF',
+                  background: 'var(--surface-pill)',
+                  border: '1px solid var(--border-input)',
+                  color: 'var(--text-strong)',
                   padding: '8px 18px',
                   borderRadius: '6px',
                   fontSize: '12px',
@@ -4129,7 +4361,7 @@ export default function AdminBillingPOSPage() {
         >
           <div
             style={{
-              background: '#121723',
+              background: 'var(--surface-panel)',
               border: '1px solid rgba(212, 175, 55, 0.35)',
               borderRadius: '14px',
               maxWidth: '680px',
@@ -4137,7 +4369,7 @@ export default function AdminBillingPOSPage() {
               maxHeight: '92vh',
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.85)',
+              boxShadow: 'var(--shadow-lg)',
               overflow: 'hidden',
             }}
           >
@@ -4145,11 +4377,11 @@ export default function AdminBillingPOSPage() {
             <div
               style={{
                 padding: '18px 24px',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                borderBottom: '1px solid var(--border-subtle-line)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(18, 23, 35, 0.95))',
+                background: 'var(--surface-modal)',
               }}
             >
               <div>
@@ -4158,7 +4390,7 @@ export default function AdminBillingPOSPage() {
                     margin: 0,
                     fontSize: '17px',
                     fontWeight: 800,
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '8px',
@@ -4170,7 +4402,7 @@ export default function AdminBillingPOSPage() {
                   <span
                     style={{
                       background: 'rgba(34, 197, 94, 0.2)',
-                      color: '#4ADE80',
+                      color: 'var(--semantic-green)',
                       border: '1px solid rgba(34, 197, 94, 0.4)',
                       padding: '2px 8px',
                       borderRadius: '12px',
@@ -4191,7 +4423,7 @@ export default function AdminBillingPOSPage() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#94A3B8',
+                  color: 'var(--text-dim)',
                   fontSize: '22px',
                   cursor: 'pointer',
                   padding: '4px',
@@ -4207,8 +4439,8 @@ export default function AdminBillingPOSPage() {
               {/* Date / Range Filter Toolbar */}
               <div
                 style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'var(--surface-subtle)',
+                  border: '1px solid var(--border-subtle-line)',
                   borderRadius: '10px',
                   padding: '10px 14px',
                   marginBottom: '16px',
@@ -4228,7 +4460,7 @@ export default function AdminBillingPOSPage() {
                       style={{
                         fontSize: '11px',
                         fontWeight: 700,
-                        color: 'var(--gold-400)',
+                        color: 'var(--text-accent)',
                         textTransform: 'uppercase',
                         letterSpacing: '0.04em',
                         marginRight: '2px',
@@ -4245,9 +4477,9 @@ export default function AdminBillingPOSPage() {
                         fontSize: '11.5px',
                         fontWeight: 600,
                         cursor: 'pointer',
-                        background: eodPeriodMode === 'today' ? 'rgba(34, 197, 94, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                        color: eodPeriodMode === 'today' ? '#4ADE80' : 'var(--text-secondary)',
-                        border: eodPeriodMode === 'today' ? '1px solid rgba(34, 197, 94, 0.5)' : '1px solid rgba(255, 255, 255, 0.1)',
+                        background: eodPeriodMode === 'today' ? 'rgba(34, 197, 94, 0.2)' : 'var(--surface-pill)',
+                        color: eodPeriodMode === 'today' ? 'var(--semantic-green)' : 'var(--text-secondary)',
+                        border: eodPeriodMode === 'today' ? '1px solid rgba(34, 197, 94, 0.5)' : '1px solid var(--border-input)',
                         transition: 'all 0.15s ease',
                       }}
                     >
@@ -4262,9 +4494,9 @@ export default function AdminBillingPOSPage() {
                         fontSize: '11.5px',
                         fontWeight: 600,
                         cursor: 'pointer',
-                        background: eodPeriodMode === 'yesterday' ? 'rgba(34, 197, 94, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                        color: eodPeriodMode === 'yesterday' ? '#4ADE80' : 'var(--text-secondary)',
-                        border: eodPeriodMode === 'yesterday' ? '1px solid rgba(34, 197, 94, 0.5)' : '1px solid rgba(255, 255, 255, 0.1)',
+                        background: eodPeriodMode === 'yesterday' ? 'rgba(34, 197, 94, 0.2)' : 'var(--surface-pill)',
+                        color: eodPeriodMode === 'yesterday' ? 'var(--semantic-green)' : 'var(--text-secondary)',
+                        border: eodPeriodMode === 'yesterday' ? '1px solid rgba(34, 197, 94, 0.5)' : '1px solid var(--border-input)',
                         transition: 'all 0.15s ease',
                       }}
                     >
@@ -4279,9 +4511,9 @@ export default function AdminBillingPOSPage() {
                         fontSize: '11.5px',
                         fontWeight: 600,
                         cursor: 'pointer',
-                        background: eodPeriodMode === 'custom' ? 'rgba(212, 175, 55, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                        color: eodPeriodMode === 'custom' ? 'var(--gold-400)' : 'var(--text-secondary)',
-                        border: eodPeriodMode === 'custom' ? '1px solid rgba(212, 175, 55, 0.5)' : '1px solid rgba(255, 255, 255, 0.1)',
+                        background: eodPeriodMode === 'custom' ? 'rgba(212, 175, 55, 0.2)' : 'var(--surface-pill)',
+                        color: eodPeriodMode === 'custom' ? 'var(--text-accent)' : 'var(--text-secondary)',
+                        border: eodPeriodMode === 'custom' ? '1px solid rgba(212, 175, 55, 0.5)' : '1px solid var(--border-input)',
                         transition: 'all 0.15s ease',
                       }}
                     >
@@ -4290,8 +4522,8 @@ export default function AdminBillingPOSPage() {
                   </div>
 
                   {eodData && (
-                    <div style={{ fontSize: '11.5px', color: '#CBD5E1', fontWeight: 600 }}>
-                      Selected: <span style={{ color: 'var(--gold-400)' }}>{eodData.dateStr}</span>
+                    <div style={{ fontSize: '11.5px', color: 'var(--text-soft)', fontWeight: 600 }}>
+                      Selected: <span style={{ color: 'var(--text-accent)' }}>{eodData.dateStr}</span>
                     </div>
                   )}
                 </div>
@@ -4305,7 +4537,7 @@ export default function AdminBillingPOSPage() {
                       gap: '10px',
                       marginTop: '10px',
                       paddingTop: '10px',
-                      borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                      borderTop: '1px solid var(--border-subtle-line)',
                       flexWrap: 'wrap',
                     }}
                   >
@@ -4316,13 +4548,12 @@ export default function AdminBillingPOSPage() {
                         value={eodStartDate}
                         onChange={(e) => setEodStartDate(e.target.value)}
                         style={{
-                          background: '#0B0F18',
+                          background: 'var(--surface-input-alt)',
                           border: '1px solid rgba(212, 175, 55, 0.3)',
                           borderRadius: '6px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '5px 8px',
                           fontSize: '12px',
-                          colorScheme: 'dark',
                           outline: 'none',
                         }}
                       />
@@ -4334,13 +4565,12 @@ export default function AdminBillingPOSPage() {
                         value={eodEndDate}
                         onChange={(e) => setEodEndDate(e.target.value)}
                         style={{
-                          background: '#0B0F18',
+                          background: 'var(--surface-input-alt)',
                           border: '1px solid rgba(212, 175, 55, 0.3)',
                           borderRadius: '6px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '5px 8px',
                           fontSize: '12px',
-                          colorScheme: 'dark',
                           outline: 'none',
                         }}
                       />
@@ -4411,8 +4641,8 @@ export default function AdminBillingPOSPage() {
                         padding: '12px',
                       }}
                     >
-                      <div style={{ fontSize: '11px', color: 'var(--gold-400)', fontWeight: 600 }}>Total Revenue</div>
-                      <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFF', marginTop: '2px' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--text-accent)', fontWeight: 600 }}>Total Revenue</div>
+                      <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-strong)', marginTop: '2px' }}>
                         ₹{Number(eodData.totalRevenue || 0).toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{eodData.totalBills} bills</div>
@@ -4426,8 +4656,8 @@ export default function AdminBillingPOSPage() {
                         padding: '12px',
                       }}
                     >
-                      <div style={{ fontSize: '11px', color: '#4ADE80', fontWeight: 600 }}>💵 Cash</div>
-                      <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFF', marginTop: '2px' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--semantic-green)', fontWeight: 600 }}>💵 Cash</div>
+                      <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-strong)', marginTop: '2px' }}>
                         ₹{Number(eodData.cashTotal || 0).toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{eodData.cashCount} bills</div>
@@ -4441,8 +4671,8 @@ export default function AdminBillingPOSPage() {
                         padding: '12px',
                       }}
                     >
-                      <div style={{ fontSize: '11px', color: '#60A5FA', fontWeight: 600 }}>📱 UPI / QR</div>
-                      <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFF', marginTop: '2px' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--semantic-blue)', fontWeight: 600 }}>📱 UPI / QR</div>
+                      <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-strong)', marginTop: '2px' }}>
                         ₹{Number(eodData.upiTotal || 0).toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{eodData.upiCount} bills</div>
@@ -4456,8 +4686,8 @@ export default function AdminBillingPOSPage() {
                         padding: '12px',
                       }}
                     >
-                      <div style={{ fontSize: '11px', color: '#C084FC', fontWeight: 600 }}>💳 Card</div>
-                      <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFF', marginTop: '2px' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--semantic-purple)', fontWeight: 600 }}>💳 Card</div>
+                      <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-strong)', marginTop: '2px' }}>
                         ₹{Number(eodData.cardTotal || 0).toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{eodData.cardCount} bills</div>
@@ -4467,8 +4697,8 @@ export default function AdminBillingPOSPage() {
                   {/* Sections Split */}
                   <div
                     style={{
-                      background: 'rgba(255, 255, 255, 0.03)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      background: 'var(--surface-subtle)',
+                      border: '1px solid var(--border-subtle-line)',
                       borderRadius: '8px',
                       padding: '10px 14px',
                       marginBottom: '16px',
@@ -4479,12 +4709,12 @@ export default function AdminBillingPOSPage() {
                   >
                     <div>
                       <span style={{ color: 'var(--text-muted)' }}>Men&apos;s Section: </span>
-                      <b style={{ color: '#FFF' }}>₹{Number(eodData.menTotal || 0).toLocaleString('en-IN')}</b>
+                      <b style={{ color: 'var(--text-strong)' }}>₹{Number(eodData.menTotal || 0).toLocaleString('en-IN')}</b>
                       <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}> ({eodData.menCount} bills)</span>
                     </div>
-                    <div style={{ borderLeft: '1px solid rgba(255,255,255,0.1)', paddingLeft: '14px' }}>
+                    <div style={{ borderLeft: '1px solid var(--border-subtle-line)', paddingLeft: '14px' }}>
                       <span style={{ color: 'var(--text-muted)' }}>Women&apos;s Section: </span>
-                      <b style={{ color: '#FFF' }}>₹{Number(eodData.womenTotal || 0).toLocaleString('en-IN')}</b>
+                      <b style={{ color: 'var(--text-strong)' }}>₹{Number(eodData.womenTotal || 0).toLocaleString('en-IN')}</b>
                       <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}> ({eodData.womenCount} bills)</span>
                     </div>
                   </div>
@@ -4510,8 +4740,8 @@ export default function AdminBillingPOSPage() {
                       style={{
                         maxHeight: '160px',
                         overflowY: 'auto',
-                        background: '#0B0F18',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        background: 'var(--surface-input-alt)',
+                        border: '1px solid var(--border-subtle-line)',
                         borderRadius: '8px',
                         padding: '8px',
                       }}
@@ -4525,19 +4755,19 @@ export default function AdminBillingPOSPage() {
                               justifyContent: 'space-between',
                               alignItems: 'center',
                               padding: '6px 8px',
-                              borderBottom: idx < eodData.billsList.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                              borderBottom: idx < eodData.billsList.length - 1 ? '1px solid var(--border-faint)' : 'none',
                               fontSize: '11px',
                             }}
                           >
                             <div>
-                              <b style={{ color: '#FFF' }}>#{b.billNo}</b>
+                              <b style={{ color: 'var(--text-strong)' }}>#{b.billNo}</b>
                               <span style={{ color: 'var(--text-muted)', marginLeft: '6px' }}>({b.time})</span>
-                              <span style={{ color: '#CBD5E1', marginLeft: '6px' }}>{b.customerName}</span>
+                              <span style={{ color: 'var(--text-soft)', marginLeft: '6px' }}>{b.customerName}</span>
                               <div style={{ color: 'var(--text-muted)', fontSize: '10px' }}>{b.services}</div>
                             </div>
                             <div style={{ textAlign: 'right' }}>
-                              <b style={{ color: 'var(--gold-400)' }}>₹{b.amount}</b>
-                              <div style={{ color: '#94A3B8', fontSize: '10px', textTransform: 'uppercase' }}>
+                              <b style={{ color: 'var(--text-accent)' }}>₹{b.amount}</b>
+                              <div style={{ color: 'var(--text-dim)', fontSize: '10px', textTransform: 'uppercase' }}>
                                 {b.paymentMethod}
                               </div>
                             </div>
@@ -4553,7 +4783,7 @@ export default function AdminBillingPOSPage() {
 
                   {/* Closing remarks input */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#CBD5E1', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-soft)', marginBottom: '6px' }}>
                       Optional Closing Notes / Safe Handover:
                     </label>
                     <input
@@ -4563,9 +4793,9 @@ export default function AdminBillingPOSPage() {
                       onChange={(e) => setEodClosingNotes(e.target.value)}
                       style={{
                         width: '100%',
-                        background: '#0B0F18',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
-                        color: '#FFF',
+                        background: 'var(--surface-input-alt)',
+                        border: '1px solid var(--border-input)',
+                        color: 'var(--text-strong)',
                         borderRadius: '6px',
                         padding: '9px 12px',
                         fontSize: '12px',
@@ -4580,8 +4810,8 @@ export default function AdminBillingPOSPage() {
             <div
               style={{
                 padding: '14px 24px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                background: '#0E131E',
+                borderTop: '1px solid var(--border-subtle-line)',
+                background: 'var(--surface-modal)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -4593,9 +4823,9 @@ export default function AdminBillingPOSPage() {
                 onClick={handleCopyEodReport}
                 disabled={!eodData}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#CBD5E1',
+                  background: 'var(--surface-pill)',
+                  border: '1px solid var(--border-input)',
+                  color: 'var(--text-soft)',
                   padding: '9px 16px',
                   borderRadius: '6px',
                   fontSize: '12px',
@@ -4616,8 +4846,8 @@ export default function AdminBillingPOSPage() {
                   onClick={() => setShowEodModal(false)}
                   style={{
                     background: 'transparent',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                    color: '#94A3B8',
+                    border: '1px solid var(--border-input)',
+                    color: 'var(--text-dim)',
                     padding: '9px 16px',
                     borderRadius: '6px',
                     fontSize: '12px',

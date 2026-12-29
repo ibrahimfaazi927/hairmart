@@ -31,7 +31,7 @@ export default function AboutPage() {
               </div>
               <div className="about-text">
                 <span className="badge badge-gold" style={{ marginBottom: '8px' }}>Unisex Family Studio</span>
-                <h2 className="heading-sm" style={{ marginBottom: '12px', color: '#FFFFFF' }}>
+                <h2 className="heading-sm" style={{ marginBottom: '12px', color: 'var(--text-strong)' }}>
                   Our Story &amp; <span className="text-accent">Vision</span>
                 </h2>
                 <p>
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--space-4)', marginBottom: 'var(--space-8)' }}>
             <div className="card text-center" style={{ padding: '16px' }}>
               <div style={{ fontSize: '28px', marginBottom: '8px' }}>✂️</div>
-              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: '#FFFFFF', marginBottom: '4px' }}>
+              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: 'var(--text-strong)', marginBottom: '4px' }}>
                 Master Stylists
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.5' }}>
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
             <div className="card text-center" style={{ padding: '16px' }}>
               <div style={{ fontSize: '28px', marginBottom: '8px' }}>🧴</div>
-              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: '#FFFFFF', marginBottom: '4px' }}>
+              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: 'var(--text-strong)', marginBottom: '4px' }}>
                 Certified Products
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.5' }}>
@@ -71,7 +71,7 @@ export default function AboutPage() {
 
             <div className="card text-center" style={{ padding: '16px' }}>
               <div style={{ fontSize: '28px', marginBottom: '8px' }}>✨</div>
-              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: '#FFFFFF', marginBottom: '4px' }}>
+              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: 'var(--text-strong)', marginBottom: '4px' }}>
                 Classic Ambience
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.5' }}>
@@ -81,7 +81,7 @@ export default function AboutPage() {
 
             <div className="card text-center" style={{ padding: '16px' }}>
               <div style={{ fontSize: '28px', marginBottom: '8px' }}>👨‍👩‍👧‍👦</div>
-              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: '#FFFFFF', marginBottom: '4px' }}>
+              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: '600', color: 'var(--text-strong)', marginBottom: '4px' }}>
                 Unisex &amp; Family Friendly
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.5' }}>
@@ -92,7 +92,7 @@ export default function AboutPage() {
 
           {/* Service Highlights Checklist */}
           <div className="card-premium" style={{ padding: 'var(--space-6)' }}>
-            <h2 className="heading-sm text-center" style={{ marginBottom: '16px', color: '#FFFFFF' }}>
+            <h2 className="heading-sm text-center" style={{ marginBottom: '16px', color: 'var(--text-strong)' }}>
               What We Offer at <span className="text-accent">Hair Mart Surathkal</span>
             </h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '8px' }}>

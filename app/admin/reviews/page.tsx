@@ -292,7 +292,7 @@ export default function AdminReviewsPage() {
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Reviews &amp; Ratings Dashboard
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -328,8 +328,8 @@ export default function AdminReviewsPage() {
             Average Salon Rating
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '6px' }}>
-            <span style={{ fontSize: '28px', fontWeight: 800, color: '#F6C926', lineHeight: 1 }}>{avgRating}</span>
-            <span style={{ color: '#F6C926', fontSize: '16px' }}>★</span>
+            <span style={{ fontSize: '28px', fontWeight: 800, color: 'var(--gold-highlight)', lineHeight: 1 }}>{avgRating}</span>
+            <span style={{ color: 'var(--gold-highlight)', fontSize: '16px' }}>★</span>
             <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>out of 5.0</span>
           </div>
           <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -342,7 +342,7 @@ export default function AdminReviewsPage() {
           <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
             5-Star Satisfaction
           </div>
-          <div style={{ fontSize: '28px', fontWeight: 800, color: '#4ADE80', lineHeight: 1, marginTop: '6px' }}>
+          <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--semantic-green)', lineHeight: 1, marginTop: '6px' }}>
             {fiveStarsPct}%
           </div>
           <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -355,7 +355,7 @@ export default function AdminReviewsPage() {
           <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
             Total Submissions
           </div>
-          <div style={{ fontSize: '28px', fontWeight: 800, color: '#FFFFFF', lineHeight: 1, marginTop: '6px' }}>
+          <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--text-strong)', lineHeight: 1, marginTop: '6px' }}>
             {totalReviews}
           </div>
           <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -368,7 +368,7 @@ export default function AdminReviewsPage() {
           <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
             Pending Moderation
           </div>
-          <div style={{ fontSize: '28px', fontWeight: 800, color: pendingCount > 0 ? '#F6C926' : 'var(--text-secondary)', lineHeight: 1, marginTop: '6px' }}>
+          <div style={{ fontSize: '28px', fontWeight: 800, color: pendingCount > 0 ? 'var(--gold-highlight)' : 'var(--text-secondary)', lineHeight: 1, marginTop: '6px' }}>
             {pendingCount}
           </div>
           <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -384,7 +384,7 @@ export default function AdminReviewsPage() {
           border: '1px solid rgba(246, 201, 38, 0.35)',
           padding: '24px',
           marginBottom: '24px',
-          background: 'radial-gradient(ellipse at 80% 20%, rgba(246, 201, 38, 0.06) 0%, #0E121B 70%)',
+          background: 'radial-gradient(ellipse at 80% 20%, rgba(246, 201, 38, 0.06) 0%, var(--surface-card) 70%)',
         }}
       >
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', alignItems: 'center' }}>
@@ -402,10 +402,10 @@ export default function AdminReviewsPage() {
               dangerouslySetInnerHTML={{ __html: generateQrSvg(reviewUrl, 140, '#1C2433', '#FFFFFF') }}
             />
             <div style={{ flex: 1, minWidth: '260px' }}>
-              <div style={{ display: 'inline-block', background: 'rgba(246, 201, 38, 0.15)', color: '#F6C926', fontSize: '10.5px', fontWeight: 800, padding: '3px 8px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '6px' }}>
+              <div style={{ display: 'inline-block', background: 'rgba(246, 201, 38, 0.15)', color: 'var(--gold-highlight)', fontSize: '10.5px', fontWeight: 800, padding: '3px 8px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '6px' }}>
                 Verified Camera-Scannable QR
               </div>
-              <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', margin: '0 0 6px 0' }}>
+              <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 6px 0' }}>
                 Scan to Share Review
               </h3>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '0 0 10px 0', maxWidth: '360px', lineHeight: 1.4 }}>
@@ -427,10 +427,10 @@ export default function AdminReviewsPage() {
                     maxWidth: '360px',
                     fontSize: '11.5px',
                     padding: '6px 10px',
-                    background: '#111520',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    background: 'var(--surface-card-alt)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#F6C926',
+                    color: 'var(--text-accent)',
                     fontFamily: 'monospace',
                   }}
                 />
@@ -449,7 +449,7 @@ export default function AdminReviewsPage() {
                   type="button"
                   onClick={handleDownloadQr}
                   className="btn btn-outline btn-sm"
-                  style={{ fontSize: '11px', padding: '6px 10px', color: '#F6C926', borderColor: '#F6C926' }}
+                  style={{ fontSize: '11px', padding: '6px 10px', color: 'var(--text-accent)', borderColor: 'var(--border-gold)' }}
                 >
                   💾 Download QR (PNG)
                 </button>
@@ -477,15 +477,15 @@ export default function AdminReviewsPage() {
           {/* Right: Instant WhatsApp Review Invite */}
           <div
             style={{
-              background: '#090B10',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'var(--surface-input)',
+              border: '1px solid var(--border-card)',
               borderRadius: '10px',
               padding: '16px',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
               <span style={{ fontSize: '16px' }}>💬</span>
-              <span style={{ fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}>Send Review Invite via WhatsApp</span>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-strong)' }}>Send Review Invite via WhatsApp</span>
             </div>
             <p style={{ fontSize: '11.5px', color: 'var(--text-muted)', margin: '0 0 12px 0' }}>
               Send an instant personalized review invite with the direct review link to recent clients.
@@ -497,10 +497,10 @@ export default function AdminReviewsPage() {
                 value={inviteName}
                 onChange={(e) => setInviteName(e.target.value)}
                 style={{
-                  background: '#121723',
-                  border: '1px solid rgba(255,255,255,0.12)',
+                  background: 'var(--surface-panel)',
+                  border: '1px solid var(--border-input)',
                   borderRadius: '6px',
-                  color: '#FFF',
+                  color: 'var(--text-strong)',
                   padding: '8px 10px',
                   fontSize: '12px',
                 }}
@@ -511,10 +511,10 @@ export default function AdminReviewsPage() {
                 value={invitePhone}
                 onChange={(e) => setInvitePhone(e.target.value)}
                 style={{
-                  background: '#121723',
-                  border: '1px solid rgba(255,255,255,0.12)',
+                  background: 'var(--surface-panel)',
+                  border: '1px solid var(--border-input)',
                   borderRadius: '6px',
-                  color: '#FFF',
+                  color: 'var(--text-strong)',
                   padding: '8px 10px',
                   fontSize: '12px',
                 }}
@@ -526,7 +526,7 @@ export default function AdminReviewsPage() {
               className="btn btn-outline btn-sm w-full"
               style={{
                 borderColor: '#22C55E',
-                color: '#4ADE80',
+                color: 'var(--semantic-green)',
                 fontSize: '12px',
                 padding: '8px',
                 fontWeight: 700,
@@ -546,8 +546,8 @@ export default function AdminReviewsPage() {
       {/* Filter and Search Bar */}
       <div
         style={{
-          background: '#0F131D',
-          border: '1px solid rgba(255,255,255,0.08)',
+          background: 'var(--surface-card)',
+          border: '1px solid var(--border-card)',
           borderRadius: '10px',
           padding: '14px 16px',
           marginBottom: '18px',
@@ -558,14 +558,14 @@ export default function AdminReviewsPage() {
           gap: '12px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', background: '#090B10', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '6px', padding: '0 12px', minWidth: '280px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', background: 'var(--surface-input)', border: '1px solid var(--border-input)', borderRadius: '6px', padding: '0 12px', minWidth: '280px' }}>
           <span style={{ color: 'var(--text-muted)', marginRight: '8px' }}>🔍</span>
           <input
             type="text"
             placeholder="Search reviews by client, comment, stylist..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ width: '100%', background: 'transparent', border: 'none', color: '#FFF', padding: '9px 0', fontSize: '13px', outline: 'none' }}
+            style={{ width: '100%', background: 'transparent', border: 'none', color: 'var(--text-strong)', padding: '9px 0', fontSize: '13px', outline: 'none' }}
           />
         </div>
 
@@ -638,10 +638,10 @@ export default function AdminReviewsPage() {
               filtered.map((r) => (
                 <tr key={r.id}>
                   <td>
-                    <div style={{ fontWeight: 600, color: '#FFF' }}>{r.customerName}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--text-strong)' }}>{r.customerName}</div>
                   </td>
                   <td>
-                    <span style={{ color: '#F6C926', letterSpacing: '2px', fontSize: '14px' }}>
+                    <span style={{ color: 'var(--gold-highlight)', letterSpacing: '2px', fontSize: '14px' }}>
                       {'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}
                     </span>
                   </td>
@@ -654,12 +654,12 @@ export default function AdminReviewsPage() {
                     {new Date(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </td>
                   <td>
-                    <span style={{ fontSize: '11.5px', color: '#FFF', background: 'rgba(255,255,255,0.06)', padding: '2px 8px', borderRadius: '4px', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '11.5px', color: 'var(--text-strong)', background: 'var(--surface-pill)', padding: '2px 8px', borderRadius: '4px', whiteSpace: 'nowrap' }}>
                       {r.serviceName}
                     </span>
                   </td>
                   <td>
-                    <span style={{ fontSize: '12px', color: '#F6C926', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-accent)', fontWeight: 600, whiteSpace: 'nowrap' }}>
                       {r.staffName}
                     </span>
                   </td>
@@ -671,7 +671,7 @@ export default function AdminReviewsPage() {
                         borderRadius: '12px',
                         fontWeight: 700,
                         background: r.approved ? 'rgba(34,197,94,0.15)' : 'rgba(246,201,38,0.15)',
-                        color: r.approved ? '#4ADE80' : '#F6C926',
+                        color: r.approved ? 'var(--semantic-green)' : 'var(--gold-highlight)',
                         border: `1px solid ${r.approved ? 'rgba(34,197,94,0.3)' : 'rgba(246,201,38,0.3)'}`,
                       }}
                     >

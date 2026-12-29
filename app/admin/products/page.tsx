@@ -140,7 +140,7 @@ export default function AdminProductsPage() {
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Professional Products &amp; Inventory
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -159,15 +159,15 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div style={{ background: '#0F131D', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', background: '#090B10', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '6px', padding: '0 12px', minWidth: '300px' }}>
+      <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', background: 'var(--surface-input)', border: '1px solid var(--border-input)', borderRadius: '6px', padding: '0 12px', minWidth: '300px' }}>
           <span style={{ color: 'var(--text-muted)', marginRight: '8px' }}>🔍</span>
           <input
             type="text"
             placeholder="Search product or brand..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ width: '100%', background: 'transparent', border: 'none', color: '#FFF', padding: '10px 0', fontSize: '13px', outline: 'none' }}
+            style={{ width: '100%', background: 'transparent', border: 'none', color: 'var(--text-strong)', padding: '10px 0', fontSize: '13px', outline: 'none' }}
           />
         </div>
 
@@ -210,8 +210,8 @@ export default function AdminProductsPage() {
             <div
               key={p.id}
               style={{
-                background: '#0E121B',
-                border: '1px solid rgba(255,255,255,0.08)',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--border-card)',
                 borderRadius: '10px',
                 overflow: 'hidden',
                 display: 'flex',
@@ -219,7 +219,7 @@ export default function AdminProductsPage() {
               }}
             >
               {/* Image */}
-              <div style={{ position: 'relative', width: '100%', height: '150px', background: '#141924' }}>
+              <div style={{ position: 'relative', width: '100%', height: '150px', background: 'var(--surface-muted)' }}>
                 <img
                   src={p.image || 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=500&auto=format&fit=crop&q=80'}
                   alt={p.name}
@@ -261,10 +261,10 @@ export default function AdminProductsPage() {
               <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
-                    <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                    <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                       {p.name}
                     </h3>
-                    <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--gold-400)' }}>
+                    <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-accent)' }}>
                       ₹{p.price || 1200}
                     </span>
                   </div>
@@ -279,7 +279,7 @@ export default function AdminProductsPage() {
                 </div>
 
                 {/* Actions */}
-                <div style={{ display: 'flex', gap: '8px', marginTop: '14px', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ display: 'flex', gap: '8px', marginTop: '14px', paddingTop: '10px', borderTop: '1px solid var(--border-subtle-line)' }}>
                   <button
                     type="button"
                     className="btn btn-outline btn-sm"
@@ -309,9 +309,9 @@ export default function AdminProductsPage() {
          ═══════════════════════════════════════════════════════════════ */}
       {showModal && (
         <div className="thermal-modal-backdrop">
-          <div style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', width: '100%', maxWidth: '480px', padding: '24px' }}>
+          <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-input)', borderRadius: '12px', width: '100%', maxWidth: '480px', padding: '24px', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 {editProd ? 'Edit Product' : '+ Add Professional Product'}
               </h3>
               <button
@@ -334,7 +334,7 @@ export default function AdminProductsPage() {
                   placeholder="e.g. Glowing Gold Facial Kit"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -349,7 +349,7 @@ export default function AdminProductsPage() {
                     placeholder="e.g. Nature's Essence"
                     value={form.brand}
                     onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                    style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                   />
                 </div>
                 <div>
@@ -361,7 +361,7 @@ export default function AdminProductsPage() {
                     placeholder="e.g. Facial Kits"
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                   />
                 </div>
               </div>
@@ -376,7 +376,7 @@ export default function AdminProductsPage() {
                     min="0"
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: e.target.value })}
-                    style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                   />
                 </div>
                 <div>
@@ -388,7 +388,7 @@ export default function AdminProductsPage() {
                     min="0"
                     value={form.stock}
                     onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                    style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                   />
                 </div>
               </div>
@@ -402,7 +402,7 @@ export default function AdminProductsPage() {
                   placeholder="https://images.unsplash.com/..."
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -415,7 +415,7 @@ export default function AdminProductsPage() {
                   placeholder="Usage instructions and product specifications..."
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
                 />
               </div>
 

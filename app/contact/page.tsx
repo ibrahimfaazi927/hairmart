@@ -81,7 +81,7 @@ export default function ContactPage() {
               {/* Studio Information */}
               <div>
                 <span className="badge badge-gold" style={{ marginBottom: 'var(--space-3)' }}>Landmark: Near Vishal Mart</span>
-                <h2 className="heading-sm" style={{ marginBottom: 'var(--space-4)', color: '#FFFFFF' }}>
+                <h2 className="heading-sm" style={{ marginBottom: 'var(--space-4)', color: 'var(--text-strong)' }}>
                   Salon Location &amp; Hours
                 </h2>
 
@@ -89,7 +89,7 @@ export default function ContactPage() {
                   <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start' }}>
                     <div style={{ color: 'var(--gold-400)', fontSize: '20px', marginTop: '2px' }}>📍</div>
                     <div>
-                      <strong style={{ display: 'block', color: '#FFFFFF', fontSize: '15px' }}>Official Address</strong>
+                      <strong style={{ display: 'block', color: 'var(--text-strong)', fontSize: '15px' }}>Official Address</strong>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', marginTop: '2px' }}>
                         Hair Mart Studio &amp; Unisex Family Salon<br />
                         Keshav Chowta Nagar, Krishnapura,<br />
@@ -102,10 +102,10 @@ export default function ContactPage() {
                   <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start' }}>
                     <div style={{ color: 'var(--gold-400)', fontSize: '20px', marginTop: '2px' }}>⏰</div>
                     <div>
-                      <strong style={{ display: 'block', color: '#FFFFFF', fontSize: '15px' }}>Operating Hours</strong>
+                      <strong style={{ display: 'block', color: 'var(--text-strong)', fontSize: '15px' }}>Operating Hours</strong>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', marginTop: '2px' }}>
-                        Monday – Saturday: <strong style={{ color: 'var(--gold-300)' }}>9:30 AM – 9:00 PM</strong><br />
-                        Sunday: <strong style={{ color: 'var(--gold-300)' }}>10:00 AM – 8:30 PM</strong>
+                        Monday – Saturday: <strong style={{ color: 'var(--text-accent)' }}>9:30 AM – 9:00 PM</strong><br />
+                        Sunday: <strong style={{ color: 'var(--text-accent)' }}>10:00 AM – 8:30 PM</strong>
                       </p>
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export default function ContactPage() {
                   <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start' }}>
                     <div style={{ color: 'var(--gold-400)', fontSize: '20px', marginTop: '2px' }}>🚗</div>
                     <div>
-                      <strong style={{ display: 'block', color: '#FFFFFF', fontSize: '15px' }}>Parking &amp; Accessibility</strong>
+                      <strong style={{ display: 'block', color: 'var(--text-strong)', fontSize: '15px' }}>Parking &amp; Accessibility</strong>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', marginTop: '2px' }}>
                         Dedicated front-door parking on MRPL Road. Family and wheelchair accessible entrance.
                       </p>
@@ -129,7 +129,8 @@ export default function ContactPage() {
                   src="https://maps.google.com/maps?q=Hair+Mart+Unisex+Saloon+Surathkal+Mangalore+Near+Vishal+Mart&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
-                  style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%)' }}
+                  className="contact-map-iframe"
+                  style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                 />
@@ -143,13 +144,13 @@ export default function ContactPage() {
                     left: '16px',
                     right: '16px',
                     padding: '10px 16px',
-                    background: 'rgba(14, 17, 23, 0.95)',
+                    background: 'var(--surface-card)',
                     border: '1px solid var(--gold-400)',
                     borderRadius: '10px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    color: '#FFFFFF',
+                    color: 'var(--text-strong)',
                     fontSize: '13px',
                     fontWeight: 700,
                     textDecoration: 'none',
@@ -157,7 +158,7 @@ export default function ContactPage() {
                   }}
                 >
                   <span>📍 Hair Mart • Near Vishal Mart, Surathkal</span>
-                  <span style={{ color: 'var(--gold-400)' }}>Navigate ↗</span>
+                  <span style={{ color: 'var(--text-accent)' }}>Navigate ↗</span>
                 </a>
               </div>
             </div>

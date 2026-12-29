@@ -75,7 +75,7 @@ export default function AdminStaffPerformancePage() {
       {/* Top Header & Range Filters */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Staff Performance &amp; Commission
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -84,7 +84,7 @@ export default function AdminStaffPerformancePage() {
         </div>
 
         {/* Date Range Selector matching screenshot */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#0F131D', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '8px', padding: '4px' }}>
           {(['today', 'this_week', 'this_month', 'custom'] as const).map((r) => (
             <button
               key={r}
@@ -100,7 +100,7 @@ export default function AdminStaffPerformancePage() {
       </div>
 
       {/* Subnav Tabs: Overview | Services | Income */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '12px' }}>
+      <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', borderBottom: '1px solid var(--border-card)', paddingBottom: '12px' }}>
         {[
           { id: 'overview', label: 'Overview' },
           { id: 'services', label: 'Services Attribution' },
@@ -128,7 +128,7 @@ export default function AdminStaffPerformancePage() {
             <div className="admin-stat-card-icon">👥</div>
           </div>
           <div className="admin-stat-card-value">{kpis.totalStaff}</div>
-          <div className="admin-stat-card-subtext" style={{ color: '#4ADE80' }}>
+          <div className="admin-stat-card-subtext" style={{ color: 'var(--semantic-green)' }}>
             All 6 active on floor
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function AdminStaffPerformancePage() {
             <div className="admin-stat-card-icon">₹</div>
           </div>
           <div className="admin-stat-card-value">₹{kpis.totalRevenue.toLocaleString('en-IN')}</div>
-          <div className="admin-stat-card-subtext" style={{ color: '#4ADE80' }}>
+          <div className="admin-stat-card-subtext" style={{ color: 'var(--semantic-green)' }}>
             ↑ 12% vs last month
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function AdminStaffPerformancePage() {
             <div className="admin-stat-card-icon">✂️</div>
           </div>
           <div className="admin-stat-card-value">{kpis.totalServices}</div>
-          <div className="admin-stat-card-subtext" style={{ color: '#4ADE80' }}>
+          <div className="admin-stat-card-subtext" style={{ color: 'var(--semantic-green)' }}>
             ↑ 8% vs last month
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function AdminStaffPerformancePage() {
             <div className="admin-stat-card-icon">📊</div>
           </div>
           <div className="admin-stat-card-value">₹{kpis.avgBillValue}</div>
-          <div className="admin-stat-card-subtext" style={{ color: '#4ADE80' }}>
+          <div className="admin-stat-card-subtext" style={{ color: 'var(--semantic-green)' }}>
             ↑ 15% ticket growth
           </div>
         </div>
@@ -170,10 +170,10 @@ export default function AdminStaffPerformancePage() {
       {/* ═══════════════════════════════════════════════════════════════
           PERFORMANCE TABLE matching reference
          ═══════════════════════════════════════════════════════════════ */}
-      <div style={{ background: '#0F131D', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '20px', marginBottom: '24px' }}>
+      <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '20px', marginBottom: '24px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
           <div>
-            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#FFF', margin: '0 0 2px 0' }}>
+            <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 2px 0' }}>
               Staff Performance Breakdown
             </h3>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -181,7 +181,7 @@ export default function AdminStaffPerformancePage() {
             </div>
           </div>
 
-          <span style={{ fontSize: '12px', color: 'var(--gold-400)', fontWeight: 600 }}>
+          <span style={{ fontSize: '12px', color: 'var(--text-accent)', fontWeight: 600 }}>
             Ranked by Revenue Generated
           </span>
         </div>
@@ -211,7 +211,7 @@ export default function AdminStaffPerformancePage() {
                   <tr key={s.id}>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <span style={{ fontSize: '12px', fontWeight: 700, color: idx === 0 ? 'var(--gold-400)' : 'var(--text-muted)', width: '16px' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: idx === 0 ? 'var(--text-accent)' : 'var(--text-muted)', width: '16px' }}>
                           #{idx + 1}
                         </span>
                         <img
@@ -220,20 +220,20 @@ export default function AdminStaffPerformancePage() {
                           style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--gold-500)' }}
                         />
                         <div>
-                          <div style={{ fontWeight: 600, color: '#FFF', fontSize: '14px' }}>{s.name}</div>
+                          <div style={{ fontWeight: 600, color: 'var(--text-strong)', fontSize: '14px' }}>{s.name}</div>
                           <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{s.role}</div>
                         </div>
                       </div>
                     </td>
                     <td>
-                      <span style={{ fontWeight: 600, color: '#FFF' }}>{s.servicesCompleted}</span> services
+                      <span style={{ fontWeight: 600, color: 'var(--text-strong)' }}>{s.servicesCompleted}</span> services
                     </td>
                     <td style={{ color: 'var(--text-secondary)' }}>{s.billsHandled} bills</td>
                     <td>
-                      <div style={{ fontWeight: 700, color: 'var(--gold-400)', fontSize: '14px' }}>
+                      <div style={{ fontWeight: 700, color: 'var(--text-accent)', fontSize: '14px' }}>
                         ₹{s.revenueGenerated.toLocaleString('en-IN')}
                       </div>
-                      <div style={{ width: '100px', height: '4px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', marginTop: '4px' }}>
+                      <div style={{ width: '100px', height: '4px', background: 'var(--border-card)', borderRadius: '2px', marginTop: '4px' }}>
                         <div
                           style={{
                             width: `${Math.round((s.revenueGenerated / maxRevenue) * 100)}%`,
@@ -244,7 +244,7 @@ export default function AdminStaffPerformancePage() {
                         ></div>
                       </div>
                     </td>
-                    <td style={{ color: '#FFF' }}>₹{s.averageBill}</td>
+                    <td style={{ color: 'var(--text-strong)' }}>₹{s.averageBill}</td>
                     <td style={{ color: 'var(--text-secondary)' }}>{s.customersServed} served</td>
                     <td style={{ textAlign: 'right' }}>
                       <button
@@ -269,8 +269,8 @@ export default function AdminStaffPerformancePage() {
          ═══════════════════════════════════════════════════════════════ */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px', marginBottom: '24px' }}>
         {performanceData.slice(0, 3).map((staff) => (
-          <div key={staff.id} style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '18px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '10px' }}>
+          <div key={staff.id} style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '18px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', borderBottom: '1px solid var(--border-subtle-line)', paddingBottom: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <img
                   src={staff.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'}
@@ -278,8 +278,8 @@ export default function AdminStaffPerformancePage() {
                   style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }}
                 />
                 <div>
-                  <div style={{ fontWeight: 700, color: '#FFF', fontSize: '14px' }}>{staff.name}</div>
-                  <div style={{ fontSize: '11px', color: 'var(--gold-400)' }}>Total: ₹{staff.revenueGenerated.toLocaleString('en-IN')}</div>
+                  <div style={{ fontWeight: 700, color: 'var(--text-strong)', fontSize: '14px' }}>{staff.name}</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-accent)' }}>Total: ₹{staff.revenueGenerated.toLocaleString('en-IN')}</div>
                 </div>
               </div>
               <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{staff.servicesCompleted} services</span>
@@ -289,7 +289,7 @@ export default function AdminStaffPerformancePage() {
               {staff.serviceBreakdown.map((sb, i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px' }}>
                   <span style={{ color: 'var(--text-secondary)' }}>{sb.serviceName} ({sb.count}x)</span>
-                  <span style={{ fontWeight: 600, color: '#FFF' }}>₹{sb.revenue.toLocaleString('en-IN')}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--text-strong)' }}>₹{sb.revenue.toLocaleString('en-IN')}</span>
                 </div>
               ))}
             </div>
@@ -315,7 +315,7 @@ export default function AdminStaffPerformancePage() {
                   style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--gold-500)' }}
                 />
                 <div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                     {selectedStaffDetail.name} — Service Attribution
                   </h3>
                   <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -334,10 +334,10 @@ export default function AdminStaffPerformancePage() {
             </div>
 
             <div style={{ padding: '24px' }}>
-              <div style={{ background: '#121723', padding: '16px', borderRadius: '8px', marginBottom: '18px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: 'var(--surface-panel)', padding: '16px', borderRadius: '8px', marginBottom: '18px', border: '1px solid var(--border-subtle-line)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <span style={{ color: 'var(--text-muted)', fontSize: '12px' }}>Total Revenue Contribution:</span>
-                  <span style={{ fontSize: '16px', fontWeight: 700, color: 'var(--gold-400)' }}>
+                  <span style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-accent)' }}>
                     ₹{selectedStaffDetail.revenueGenerated.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -348,19 +348,19 @@ export default function AdminStaffPerformancePage() {
                 </div>
               </div>
 
-              <h4 style={{ fontSize: '13px', fontWeight: 700, color: '#FFF', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <h4 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-strong)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Itemized Service Revenue Breakdown
               </h4>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {selectedStaffDetail.serviceBreakdown.map((sb, i) => (
-                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: '#111520', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: 'var(--surface-card-alt)', borderRadius: '6px', border: '1px solid var(--border-faint)' }}>
                     <div>
-                      <div style={{ fontWeight: 600, color: '#FFF', fontSize: '13px' }}>{sb.serviceName}</div>
+                      <div style={{ fontWeight: 600, color: 'var(--text-strong)', fontSize: '13px' }}>{sb.serviceName}</div>
                       <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Quantity: {sb.count} performed</div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontWeight: 700, color: 'var(--gold-400)', fontSize: '14px' }}>
+                      <div style={{ fontWeight: 700, color: 'var(--text-accent)', fontSize: '14px' }}>
                         ₹{sb.revenue.toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>

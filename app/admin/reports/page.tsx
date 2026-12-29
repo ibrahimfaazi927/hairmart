@@ -197,7 +197,7 @@ export default function AdminBusinessReportsPage() {
         }}
       >
         <div>
-          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Business &amp; Chair Revenue Reports
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -213,7 +213,7 @@ export default function AdminBusinessReportsPage() {
             style={{
               background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.08))',
               border: '1px solid rgba(34, 197, 94, 0.5)',
-              color: '#4ADE80',
+              color: 'var(--semantic-green)',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
@@ -248,8 +248,8 @@ export default function AdminBusinessReportsPage() {
       {/* Date Filter Bar */}
       <div
         style={{
-          background: '#0F131D',
-          border: '1px solid rgba(255,255,255,0.08)',
+          background: 'var(--surface-card)',
+          border: '1px solid var(--border-card)',
           borderRadius: '10px',
           padding: '14px 18px',
           marginBottom: '22px',
@@ -261,7 +261,7 @@ export default function AdminBusinessReportsPage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--gold-400)', marginRight: '6px' }}>
+          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-accent)', marginRight: '6px' }}>
             Period:
           </span>
 
@@ -292,10 +292,10 @@ export default function AdminBusinessReportsPage() {
               value={customStartDate}
               onChange={(e) => setCustomStartDate(e.target.value)}
               style={{
-                background: '#121723',
-                border: '1px solid rgba(255,255,255,0.15)',
+                background: 'var(--surface-panel)',
+                border: '1px solid var(--border-input)',
                 borderRadius: '6px',
-                color: '#FFF',
+                color: 'var(--text-strong)',
                 padding: '6px 10px',
                 fontSize: '12px',
               }}
@@ -306,10 +306,10 @@ export default function AdminBusinessReportsPage() {
               value={customEndDate}
               onChange={(e) => setCustomEndDate(e.target.value)}
               style={{
-                background: '#121723',
-                border: '1px solid rgba(255,255,255,0.15)',
+                background: 'var(--surface-panel)',
+                border: '1px solid var(--border-input)',
                 borderRadius: '6px',
-                color: '#FFF',
+                color: 'var(--text-strong)',
                 padding: '6px 10px',
                 fontSize: '12px',
               }}
@@ -389,16 +389,16 @@ export default function AdminBusinessReportsPage() {
              ═══════════════════════════════════════════════════════════════ */}
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(212,175,55,0.25)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-gold)',
               borderRadius: '12px',
               padding: '22px',
               marginBottom: '24px',
-              boxShadow: '0 4px 18px rgba(0,0,0,0.3)',
+              boxShadow: 'var(--shadow-md)',
             }}
           >
             <div style={{ marginBottom: '18px' }}>
-              <h3 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--gold-400)', margin: '0 0 4px 0' }}>
+              <h3 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--text-accent)', margin: '0 0 4px 0' }}>
                 🪑 Chair-Wise Revenue Breakdown
               </h3>
               <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
@@ -408,10 +408,10 @@ export default function AdminBusinessReportsPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
               {/* Men's Section Chairs */}
-              <div style={{ background: '#121723', padding: '18px', borderRadius: '10px', border: '1px solid rgba(59,130,246,0.2)' }}>
+              <div style={{ background: 'var(--surface-panel)', padding: '18px', borderRadius: '10px', border: '1px solid rgba(59,130,246,0.2)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
                   <span style={{ fontSize: '18px' }}>🧔</span>
-                  <span style={{ fontSize: '14px', fontWeight: 800, color: '#60A5FA', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--semantic-blue)', textTransform: 'uppercase' }}>
                     Men's Section Chairs (1–4)
                   </span>
                 </div>
@@ -425,16 +425,16 @@ export default function AdminBusinessReportsPage() {
                       <div key={c.id}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                           <div>
-                            <span style={{ fontWeight: 700, color: '#FFF', fontSize: '14px' }}>{c.name}</span>
+                            <span style={{ fontWeight: 700, color: 'var(--text-strong)', fontSize: '14px' }}>{c.name}</span>
                             <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginLeft: '8px' }}>
                               ({c.assignedStaffName ? c.assignedStaffName : 'Unassigned'} • {c.billsCount} bills)
                             </span>
                           </div>
-                          <span style={{ color: 'var(--gold-400)', fontWeight: 800, fontSize: '14px' }}>
+                          <span style={{ color: 'var(--text-accent)', fontWeight: 800, fontSize: '14px' }}>
                             ₹{c.revenue.toLocaleString('en-IN')} <span style={{ color: 'var(--text-muted)', fontSize: '11px', fontWeight: 400 }}>({pct}%)</span>
                           </span>
                         </div>
-                        <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.06)', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{ width: '100%', height: '8px', background: 'var(--surface-pill)', borderRadius: '4px', overflow: 'hidden' }}>
                           <div style={{ width: `${pct}%`, height: '100%', background: '#60A5FA', borderRadius: '4px' }}></div>
                         </div>
                       </div>
@@ -444,10 +444,10 @@ export default function AdminBusinessReportsPage() {
               </div>
 
               {/* Women's Section Chairs */}
-              <div style={{ background: '#121723', padding: '18px', borderRadius: '10px', border: '1px solid rgba(236,72,153,0.2)' }}>
+              <div style={{ background: 'var(--surface-panel)', padding: '18px', borderRadius: '10px', border: '1px solid rgba(236,72,153,0.2)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
                   <span style={{ fontSize: '18px' }}>👩</span>
-                  <span style={{ fontSize: '14px', fontWeight: 800, color: '#F472B6', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--semantic-pink)', textTransform: 'uppercase' }}>
                     Women's Section Chairs (1–2)
                   </span>
                 </div>
@@ -461,16 +461,16 @@ export default function AdminBusinessReportsPage() {
                       <div key={c.id}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                           <div>
-                            <span style={{ fontWeight: 700, color: '#FFF', fontSize: '14px' }}>{c.name}</span>
+                            <span style={{ fontWeight: 700, color: 'var(--text-strong)', fontSize: '14px' }}>{c.name}</span>
                             <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginLeft: '8px' }}>
                               ({c.assignedStaffName ? c.assignedStaffName : 'Unassigned'} • {c.billsCount} bills)
                             </span>
                           </div>
-                          <span style={{ color: '#F472B6', fontWeight: 800, fontSize: '14px' }}>
+                          <span style={{ color: 'var(--semantic-pink)', fontWeight: 800, fontSize: '14px' }}>
                             ₹{c.revenue.toLocaleString('en-IN')} <span style={{ color: 'var(--text-muted)', fontSize: '11px', fontWeight: 400 }}>({pct}%)</span>
                           </span>
                         </div>
-                        <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.06)', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{ width: '100%', height: '8px', background: 'var(--surface-pill)', borderRadius: '4px', overflow: 'hidden' }}>
                           <div style={{ width: `${pct}%`, height: '100%', background: '#EC4899', borderRadius: '4px' }}></div>
                         </div>
                       </div>
@@ -481,7 +481,7 @@ export default function AdminBusinessReportsPage() {
 
               {/* Historical / Unassigned Bills */}
               {data.chairRevenue.unassigned && data.chairRevenue.unassigned.billsCount > 0 && (
-                <div style={{ background: '#121723', padding: '18px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <div style={{ background: 'var(--surface-panel)', padding: '18px', borderRadius: '10px', border: '1px solid var(--border-card)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
                     <span style={{ fontSize: '18px' }}>📁</span>
                     <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
@@ -514,8 +514,8 @@ export default function AdminBusinessReportsPage() {
              ═══════════════════════════════════════════════════════════════ */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '24px' }}>
             {/* Payment Method Distribution */}
-            <div style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '20px' }}>
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#FFF', margin: '0 0 4px 0' }}>
+            <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '20px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
                 Payment Method Breakdown
               </h3>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px' }}>
@@ -529,12 +529,12 @@ export default function AdminBusinessReportsPage() {
                   return (
                     <div key={method}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '4px' }}>
-                        <span style={{ fontWeight: 600, color: '#FFF', textTransform: 'uppercase' }}>{method}</span>
-                        <span style={{ color: 'var(--gold-400)', fontWeight: 700 }}>
+                        <span style={{ fontWeight: 600, color: 'var(--text-strong)', textTransform: 'uppercase' }}>{method}</span>
+                        <span style={{ color: 'var(--text-accent)', fontWeight: 700 }}>
                           ₹{info.total.toLocaleString('en-IN')} <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>({info.count} bills • {pct}%)</span>
                         </span>
                       </div>
-                      <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.06)', borderRadius: '4px', overflow: 'hidden' }}>
+                      <div style={{ width: '100%', height: '8px', background: 'var(--surface-pill)', borderRadius: '4px', overflow: 'hidden' }}>
                         <div
                           style={{
                             width: `${pct}%`,
@@ -551,8 +551,8 @@ export default function AdminBusinessReportsPage() {
             </div>
 
             {/* Workforce & Operations Summary */}
-            <div style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '20px' }}>
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#FFF', margin: '0 0 4px 0' }}>
+            <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '20px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
                 Workforce &amp; Operations Summary
               </h3>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px' }}>
@@ -560,32 +560,32 @@ export default function AdminBusinessReportsPage() {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div style={{ background: '#121723', padding: '12px 14px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ background: 'var(--surface-panel)', padding: '12px 14px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Active Workforce Roster</div>
-                    <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--gold-400)' }}>
+                    <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-accent)' }}>
                       {data.attendanceSummary.totalActiveStaff} Stylists &amp; Staff
                     </div>
                   </div>
-                  <span style={{ fontSize: '11px', color: '#4ADE80' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--semantic-green)' }}>
                     {data.attendanceSummary.presentToday} Present Today
                   </span>
                 </div>
 
-                <div style={{ background: '#121723', padding: '12px 14px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ background: 'var(--surface-panel)', padding: '12px 14px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Approved Leaves in Period</div>
-                    <div style={{ fontSize: '16px', fontWeight: 800, color: '#C084FC' }}>
+                    <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--semantic-purple)' }}>
                       {data.leaveCountInRange} staff leave records
                     </div>
                   </div>
                   <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Casual &amp; sick leaves</span>
                 </div>
 
-                <div style={{ background: '#121723', padding: '12px 14px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ background: 'var(--surface-panel)', padding: '12px 14px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Absent / On Leave Today</div>
-                    <div style={{ fontSize: '16px', fontWeight: 800, color: '#F87171' }}>
+                    <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--semantic-red)' }}>
                       {data.attendanceSummary.absentToday + data.attendanceSummary.leaveToday} Staff
                     </div>
                   </div>
@@ -600,10 +600,10 @@ export default function AdminBusinessReportsPage() {
           {/* ═══════════════════════════════════════════════════════════════
               DETAILED TRANSACTION AUDIT TABLE (With Chair Column)
              ═══════════════════════════════════════════════════════════════ */}
-          <div style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '20px' }}>
+          <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: '0 0 4px 0' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
                   Detailed Transaction Audit Log
                 </h3>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -641,14 +641,14 @@ export default function AdminBusinessReportsPage() {
                   ) : (
                     data.recentBills.map((b) => (
                       <tr key={b.id}>
-                        <td style={{ fontWeight: 600, color: 'var(--gold-400)', fontFamily: 'monospace' }}>
+                        <td style={{ fontWeight: 600, color: 'var(--text-accent)', fontFamily: 'monospace' }}>
                           {b.billNo}
                         </td>
                         <td style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>
                           {new Date(b.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} {b.time}
                         </td>
                         <td>
-                          <div style={{ fontWeight: 600, color: '#FFF' }}>{b.customerName}</div>
+                          <div style={{ fontWeight: 600, color: 'var(--text-strong)' }}>{b.customerName}</div>
                           <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{b.phone}</div>
                         </td>
                         <td>
@@ -658,8 +658,8 @@ export default function AdminBusinessReportsPage() {
                               fontWeight: 700,
                               padding: '2px 8px',
                               borderRadius: '4px',
-                              background: b.chair === 'Not Assigned' ? 'rgba(255,255,255,0.06)' : 'rgba(212,175,55,0.15)',
-                              color: b.chair === 'Not Assigned' ? 'var(--text-muted)' : 'var(--gold-400)',
+                              background: b.chair === 'Not Assigned' ? 'var(--surface-pill)' : 'rgba(212,175,55,0.15)',
+                              color: b.chair === 'Not Assigned' ? 'var(--text-muted)' : 'var(--text-accent)',
                             }}
                           >
                             🪑 {b.chair}
@@ -671,16 +671,16 @@ export default function AdminBusinessReportsPage() {
                         <td style={{ color: 'var(--text-secondary)', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {b.services}
                         </td>
-                        <td style={{ fontWeight: 700, color: '#FFF', fontSize: '14px' }}>
+                        <td style={{ fontWeight: 700, color: 'var(--text-strong)', fontSize: '14px' }}>
                           ₹{b.amount}
                         </td>
                         <td>
-                          <span style={{ fontSize: '11px', background: 'rgba(255,255,255,0.06)', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>
+                          <span style={{ fontSize: '11px', background: 'var(--surface-pill)', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>
                             {b.paymentMethod}
                           </span>
                         </td>
                         <td>
-                          <span style={{ fontSize: '11px', color: '#4ADE80', background: 'rgba(34,197,94,0.15)', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>
+                          <span style={{ fontSize: '11px', color: 'var(--semantic-green)', background: 'rgba(34,197,94,0.15)', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>
                             {b.status}
                           </span>
                         </td>
@@ -690,8 +690,8 @@ export default function AdminBusinessReportsPage() {
                             onClick={() => handleReprintBill(b)}
                             style={{
                               background: 'rgba(212, 175, 55, 0.15)',
-                              border: '1px solid rgba(212, 175, 55, 0.4)',
-                              color: 'var(--gold-400)',
+                              border: '1px solid var(--border-gold)',
+                              color: 'var(--text-accent)',
                               padding: '4px 10px',
                               borderRadius: '4px',
                               fontSize: '11px',

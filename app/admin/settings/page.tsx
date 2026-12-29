@@ -300,7 +300,7 @@ export default function AdminSettingsPage() {
     <div style={{ maxWidth: '1280px', margin: '0 auto', paddingBottom: '40px' }}>
       <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="heading-md" style={{ color: '#FFFFFF' }}>Salon Settings &amp; Branding</h1>
+          <h1 className="heading-md" style={{ color: 'var(--text-strong)' }}>Salon Settings &amp; Branding</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>
             Customize your salon profile, contact channels, and physical EZO printer.
           </p>
@@ -308,7 +308,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {saveSuccess && (
-        <div className="card mb-6" style={{ background: 'rgba(34, 197, 94, 0.15)', borderColor: '#22C55E', color: '#4ADE80' }}>
+        <div className="card mb-6" style={{ background: 'rgba(34, 197, 94, 0.15)', borderColor: '#22C55E', color: 'var(--semantic-green)' }}>
           ✓ Salon settings updated successfully!
         </div>
       )}
@@ -318,7 +318,7 @@ export default function AdminSettingsPage() {
           
           {/* 1. Salon Identity & Contact */}
           <div className="card-premium">
-            <h2 className="heading-xs mb-4" style={{ color: '#FFFFFF' }}>Salon Identity &amp; Contact</h2>
+            <h2 className="heading-xs mb-4" style={{ color: 'var(--text-strong)' }}>Salon Identity &amp; Contact</h2>
 
             <div className="form-group">
               <label className="form-label">Salon Business Name</label>
@@ -392,7 +392,7 @@ export default function AdminSettingsPage() {
             </div>
 
             <div style={{ marginTop: '16px', background: 'rgba(246, 201, 38, 0.08)', border: '1px solid rgba(246, 201, 38, 0.25)', borderRadius: '8px', padding: '12px' }}>
-              <span style={{ fontSize: '11.5px', color: '#F6C926', lineHeight: '1.5', display: 'block' }}>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-accent)', lineHeight: '1.5', display: 'block' }}>
                 🔒 <strong>Zero Public Prices Rule Enforced</strong>: Customer-facing service and package pages do not display prices. Prices exist strictly internally for admin invoices and billing.
               </span>
             </div>
@@ -401,7 +401,7 @@ export default function AdminSettingsPage() {
           {/* 2. Physical Thermal Printer Hardware Settings */}
           <div className="card-premium">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h2 className="heading-xs" style={{ margin: 0, color: '#FFFFFF' }}>
+              <h2 className="heading-xs" style={{ margin: 0, color: 'var(--text-strong)' }}>
                 🖨️ Physical Thermal Printer (EZO)
               </h2>
               <span
@@ -409,14 +409,14 @@ export default function AdminSettingsPage() {
                   fontSize: '11px',
                   color:
                     printerStatus === 'connected'
-                      ? '#4ADE80'
+                      ? 'var(--semantic-green)'
                       : printerStatus === 'connecting'
-                      ? '#60A5FA'
+                      ? 'var(--semantic-blue)'
                       : printerStatus === 'printing'
-                      ? '#FBBF24'
+                      ? 'var(--semantic-amber)'
                       : printerStatus === 'error'
-                      ? '#F87171'
-                      : '#94A3B8',
+                      ? 'var(--semantic-red)'
+                      : 'var(--text-dim)',
                   background:
                     printerStatus === 'connected'
                       ? 'rgba(34,197,94,0.15)'
@@ -449,7 +449,7 @@ export default function AdminSettingsPage() {
                 style={{
                   background: printerNotice.includes('✓') || printerNotice.includes('Connected') ? 'rgba(34, 197, 94, 0.15)' : 'rgba(246, 201, 38, 0.15)',
                   border: printerNotice.includes('✓') || printerNotice.includes('Connected') ? '1px solid #22C55E' : '1px solid #F6C926',
-                  color: printerNotice.includes('✓') || printerNotice.includes('Connected') ? '#4ADE80' : '#F6C926',
+                  color: printerNotice.includes('✓') || printerNotice.includes('Connected') ? 'var(--semantic-green)' : 'var(--text-accent)',
                   padding: '10px 12px',
                   borderRadius: '8px',
                   fontSize: '12px',
@@ -480,7 +480,7 @@ export default function AdminSettingsPage() {
                   className="btn btn-outline btn-sm"
                   style={{
                     borderColor: '#EF4444',
-                    color: '#F87171',
+                    color: 'var(--semantic-red)',
                     background: 'rgba(239,68,68,0.08)',
                     padding: '9px 12px',
                     fontWeight: 600,
@@ -497,7 +497,7 @@ export default function AdminSettingsPage() {
                   className="btn btn-outline btn-sm"
                   style={{
                     borderColor: '#3B82F6',
-                    color: '#60A5FA',
+                    color: 'var(--semantic-blue)',
                     background: 'rgba(59,130,246,0.08)',
                     padding: '9px 12px',
                     fontWeight: 600,
@@ -515,7 +515,7 @@ export default function AdminSettingsPage() {
                 className="btn btn-outline btn-sm"
                 style={{
                   borderColor: '#F59E0B',
-                  color: '#FBBF24',
+                  color: 'var(--semantic-amber)',
                   background: 'rgba(245,158,11,0.08)',
                   padding: '9px 12px',
                   fontWeight: 600,
@@ -529,8 +529,8 @@ export default function AdminSettingsPage() {
             {/* Quick Bluetooth Connection Instructions */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'var(--surface-subtle)',
+                border: '1px solid var(--border-card)',
                 borderRadius: '8px',
                 padding: '10px 12px',
                 marginBottom: '16px',
@@ -539,7 +539,7 @@ export default function AdminSettingsPage() {
                 lineHeight: 1.5,
               }}
             >
-              <b style={{ color: '#F6C926' }}>📱 How to Connect Bluetooth EZO:</b>
+              <b style={{ color: 'var(--text-accent)' }}>📱 How to Connect Bluetooth EZO:</b>
               <ol style={{ paddingLeft: '16px', marginTop: '4px', listStyleType: 'decimal' }}>
                 <li>Turn ON your EZO portable printer (Bluetooth light blinking).</li>
                 <li>In Chrome/Edge on your laptop or phone, click <b>&ldquo;Pair Bluetooth (EZO)&rdquo;</b> above.</li>
@@ -590,7 +590,7 @@ export default function AdminSettingsPage() {
                 type="button"
                 className="btn btn-outline btn-sm w-full"
                 onClick={handleTest58mm}
-                style={{ borderColor: 'var(--gold-400)', color: 'var(--gold-400)', fontWeight: 600, padding: '10px' }}
+                style={{ borderColor: 'var(--gold-400)', color: 'var(--text-accent)', fontWeight: 600, padding: '10px' }}
               >
                 🖨️ Test EZO Thermal Print (58mm)
               </button>
@@ -624,17 +624,17 @@ export default function AdminSettingsPage() {
         >
           <div
             style={{
-              background: '#141824',
-              border: '1px solid rgba(246, 201, 38, 0.3)',
+              background: 'var(--surface-elevated)',
+              border: '1px solid var(--border-gold)',
               borderRadius: '16px',
               maxWidth: '480px',
               width: '100%',
               padding: '24px',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#FFFFFF' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text-strong)' }}>
                 Select Bluetooth Printer
               </h3>
               <button
@@ -643,7 +643,7 @@ export default function AdminSettingsPage() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#94A3B8',
+                  color: 'var(--text-dim)',
                   fontSize: '20px',
                   cursor: 'pointer',
                 }}
@@ -668,9 +668,9 @@ export default function AdminSettingsPage() {
                     justifyContent: 'space-between',
                     padding: '12px 14px',
                     borderRadius: '10px',
-                    background: device.isPrinter ? 'rgba(246, 201, 38, 0.1)' : 'rgba(255, 255, 255, 0.04)',
-                    border: device.isPrinter ? '1px solid rgba(246, 201, 38, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
-                    color: '#FFFFFF',
+                    background: device.isPrinter ? 'rgba(246, 201, 38, 0.1)' : 'var(--surface-subtle)',
+                    border: device.isPrinter ? '1px solid rgba(246, 201, 38, 0.4)' : '1px solid var(--border-card)',
+                    color: 'var(--text-strong)',
                     textAlign: 'left',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
@@ -678,13 +678,13 @@ export default function AdminSettingsPage() {
                 >
                   <div>
                     <div style={{ fontWeight: 600, fontSize: '14px' }}>
-                      {device.name} {device.isPrinter && <span style={{ color: '#F6C926', fontSize: '11px', fontWeight: 700 }}>★ PRINTER</span>}
+                      {device.name} {device.isPrinter && <span style={{ color: 'var(--text-accent)', fontSize: '11px', fontWeight: 700 }}>★ PRINTER</span>}
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                       {device.address}
                     </div>
                   </div>
-                  <span style={{ fontSize: '12px', color: '#F6C926', fontWeight: 600 }}>Connect &rarr;</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-accent)', fontWeight: 600 }}>Connect &rarr;</span>
                 </button>
               ))}
             </div>

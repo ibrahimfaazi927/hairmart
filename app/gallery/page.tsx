@@ -158,7 +158,7 @@ export default function GalleryPage() {
                 />
                 <div style={{ padding: '16px' }}>
                   <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
-                    <h3 className="heading-xs" style={{ color: '#FFFFFF', fontSize: '16px' }}>{activeImage.title}</h3>
+                    <h3 className="heading-xs" style={{ color: 'var(--text-strong)', fontSize: '16px' }}>{activeImage.title}</h3>
                     <span className="badge badge-gold">{activeImage.category}</span>
                   </div>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: '1.5', margin: 0 }}>

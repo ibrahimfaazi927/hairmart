@@ -214,7 +214,7 @@ export default function AdminWhatsAppPage() {
               <h2 className="heading-xs mb-4">Automated Trigger Rules</h2>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-                <div style={{ background: 'rgba(212, 175, 55, 0.1)', border: '1px solid rgba(212, 175, 55, 0.3)', borderRadius: '6px', padding: '10px 12px', fontSize: '12px', color: 'var(--gold-300)' }}>
+                <div style={{ background: 'rgba(212, 175, 55, 0.1)', border: '1px solid var(--border-gold)', borderRadius: '6px', padding: '10px 12px', fontSize: '12px', color: 'var(--text-accent)' }}>
                   ⚠️ <strong>Consent-First Rule:</strong> Digital bills are never sent automatically without staff or customer confirmation. Bill dispatch is governed independently on each POS bill screen via the [ ON/OFF ] Send WhatsApp Bill toggle.
                 </div>
 

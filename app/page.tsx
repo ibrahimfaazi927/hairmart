@@ -386,7 +386,7 @@ export default async function Home() {
             {salonHighlights.map((point, i) => (
               <div key={point.title} className="card text-center animate-scale-in" style={{ padding: '16px', transitionDelay: `${i * 100}ms` }}>
                 <div style={{ fontSize: '28px', marginBottom: '8px' }}>{point.icon}</div>
-                <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: '600', color: '#FFFFFF', marginBottom: '4px' }}>
+                <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: '600', color: 'var(--text-strong)', marginBottom: '4px' }}>
                   {point.title}
                 </h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '12px', lineHeight: '1.5' }}>
@@ -457,7 +457,7 @@ export default async function Home() {
                 <div key={rev.id} className="review-card animate-stagger-item" style={{ transitionDelay: `${idx * 120}ms` }}>
                   <div className="review-stars">
                     {'★'.repeat(rev.rating).split('').map((star, i) => (
-                      <span key={i} className="review-star" style={{ color: '#F6C926' }}>{star}</span>
+                      <span key={i} className="review-star" style={{ color: 'var(--gold-highlight)' }}>{star}</span>
                     ))}
                   </div>
                   <p className="review-text">
@@ -485,15 +485,15 @@ export default async function Home() {
 
       {/* ─── Accepted Payment Methods Section ──────── */}
       <section className="section animate-fade-up" style={{
-        background: '#080B11',
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'var(--bg-secondary)',
+        borderTop: '1px solid var(--border-card)',
+        borderBottom: '1px solid var(--border-card)',
         padding: 'var(--space-10) 0',
       }}>
         <div className="container">
           <div className="section-header text-center" style={{ marginBottom: '32px' }}>
             <span className="section-subtitle">Convenient &amp; Flexible Billing</span>
-            <h2 className="heading-md" style={{ color: '#FFFFFF', marginTop: '6px', marginBottom: '8px' }}>
+            <h2 className="heading-md" style={{ color: 'var(--text-strong)', marginTop: '6px', marginBottom: '8px' }}>
               Payment Methods <span className="text-accent">Accepted</span>
             </h2>
             <div className="section-divider" />
@@ -510,8 +510,8 @@ export default async function Home() {
           }}>
             {/* 1. Credit & Debit Cards */}
             <div style={{
-              background: '#0E131E',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-modal)',
+              border: '1px solid var(--border-card)',
               borderRadius: '12px',
               padding: '22px 20px',
               transition: 'all 0.2s',
@@ -530,23 +530,23 @@ export default async function Home() {
               }}>
                 💳
               </div>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: '0 0 6px 0' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 6px 0' }}>
                 Credit &amp; Debit Cards
               </h3>
               <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 12px 0' }}>
                 Fast contactless tap-to-pay, chip &amp; PIN on our secure digital POS machines.
               </p>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#93C5FD' }}>Visa</span>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#F87171' }}>MasterCard</span>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#4ADE80' }}>RuPay</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-blue)' }}>Visa</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-red)' }}>MasterCard</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-green)' }}>RuPay</span>
                 <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Maestro</span>
               </div>
             </div>
 
             {/* 2. Instant UPI */}
             <div style={{
-              background: '#0E131E',
+              background: 'var(--surface-modal)',
               border: '1px solid rgba(34, 197, 94, 0.2)',
               borderRadius: '12px',
               padding: '22px 20px',
@@ -566,24 +566,24 @@ export default async function Home() {
               }}>
                 📱
               </div>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: '0 0 6px 0' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 6px 0' }}>
                 Instant UPI &amp; QR
               </h3>
               <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 12px 0' }}>
                 Instant zero-fee scan &amp; pay via any UPI app directly at the billing counter or salon chair.
               </p>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#4ADE80' }}>Google Pay</span>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#A78BFA' }}>PhonePe</span>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#38BDF8' }}>Paytm</span>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--gold-400)' }}>BHIM UPI</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-green)' }}>Google Pay</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-purple)' }}>PhonePe</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-blue)' }}>Paytm</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--text-accent)' }}>BHIM UPI</span>
               </div>
             </div>
 
             {/* 3. Bank Transfer */}
             <div style={{
-              background: '#0E131E',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-modal)',
+              border: '1px solid var(--border-card)',
               borderRadius: '12px',
               padding: '22px 20px',
               transition: 'all 0.2s',
@@ -602,23 +602,23 @@ export default async function Home() {
               }}>
                 🏦
               </div>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: '0 0 6px 0' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 6px 0' }}>
                 Direct Bank Transfer
               </h3>
               <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 12px 0' }}>
                 IMPS, NEFT &amp; Net Banking transfers accepted for bridal packages and pre-scheduled appointments.
               </p>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--gold-400)' }}>IMPS</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--text-accent)' }}>IMPS</span>
                 <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>NEFT / RTGS</span>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#93C5FD' }}>Net Banking</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-blue)' }}>Net Banking</span>
               </div>
             </div>
 
             {/* 4. Cash Payments */}
             <div style={{
-              background: '#0E131E',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-modal)',
+              border: '1px solid var(--border-card)',
               borderRadius: '12px',
               padding: '22px 20px',
               transition: 'all 0.2s',
@@ -637,15 +637,15 @@ export default async function Home() {
               }}>
                 💵
               </div>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: '0 0 6px 0' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 6px 0' }}>
                 Cash Payments
               </h3>
               <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 12px 0' }}>
                 Traditional Indian Rupee (INR) cash accepted at the front desk with instant printed GST receipt.
               </p>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#FACC15' }}>INR Cash</span>
-                <span className="badge badge-neutral" style={{ fontSize: '10px', color: '#4ADE80' }}>Instant Bill</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-amber)' }}>INR Cash</span>
+                <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--semantic-green)' }}>Instant Bill</span>
                 <span className="badge badge-neutral" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Printed Slip</span>
               </div>
             </div>
@@ -653,8 +653,8 @@ export default async function Home() {
 
           {/* Reassurance Bar */}
           <div style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'var(--surface-subtle)',
+            border: '1px solid var(--border-subtle-line)',
             borderRadius: '10px',
             padding: '12px 18px',
             display: 'flex',
@@ -675,13 +675,13 @@ export default async function Home() {
       {/* ─── Contact & Visit CTA Banner with Google Maps CTA ── */}
       <section className="animate-fade-up" style={{
         padding: 'var(--space-12) 0',
-        background: 'var(--dark-900)',
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-        color: '#FFFFFF',
+        background: 'var(--bg-primary)',
+        borderTop: '1px solid var(--border-card)',
+        color: 'var(--text-strong)',
       }}>
         <div className="container text-center">
           <span className="section-subtitle">Visit Hair Mart in Surathkal</span>
-          <h2 className="heading-md" style={{ color: '#FFFFFF', marginBottom: '8px', marginTop: '6px' }}>
+          <h2 className="heading-md" style={{ color: 'var(--text-strong)', marginBottom: '8px', marginTop: '6px' }}>
             Experience Personal <span className="text-accent">Styling &amp; Care</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px', maxWidth: '520px', margin: '0 auto 20px', lineHeight: '1.6' }}>

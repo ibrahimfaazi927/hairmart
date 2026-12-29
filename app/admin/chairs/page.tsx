@@ -260,7 +260,7 @@ export default function AdminChairManagementPage() {
         }}
       >
         <div>
-          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Styling Chair &amp; Workstation Management
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -291,7 +291,7 @@ export default function AdminChairManagementPage() {
           style={{
             background: 'rgba(34, 197, 94, 0.15)',
             border: '1px solid #22C55E',
-            color: '#4ADE80',
+            color: 'var(--semantic-green)',
             padding: '12px 16px',
             borderRadius: '8px',
             marginBottom: '20px',
@@ -306,8 +306,8 @@ export default function AdminChairManagementPage() {
       {/* Info Notice Box */}
       <div
         style={{
-          background: '#0D111A',
-          border: '1px solid rgba(212, 175, 55, 0.25)',
+          background: 'var(--surface-input-alt)',
+          border: '1px solid var(--border-gold)',
           borderRadius: '10px',
           padding: '14px 18px',
           marginBottom: '24px',
@@ -318,7 +318,7 @@ export default function AdminChairManagementPage() {
       >
         <span style={{ fontSize: '20px' }}>ℹ️</span>
         <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
-          <strong style={{ color: 'var(--gold-400)' }}>Chair Workflow Rule:</strong> Chairs represent physical salon workstations. During POS billing, cashiers choose the <strong style={{ color: '#FFF' }}>Chair</strong> only. You can edit staff assignment or update staff member details directly below.
+          <strong style={{ color: 'var(--text-accent)' }}>Chair Workflow Rule:</strong> Chairs represent physical salon workstations. During POS billing, cashiers choose the <strong style={{ color: 'var(--text-strong)' }}>Chair</strong> only. You can edit staff assignment or update staff member details directly below.
         </div>
       </div>
 
@@ -329,14 +329,14 @@ export default function AdminChairManagementPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontSize: '22px' }}>🧔</span>
           <div>
-            <h2 style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
               MEN'S SALON CHAIRS
             </h2>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               Workstations dedicated to Men's Haircuts, Beard Grooming &amp; Styling (Chairs 1–4)
             </div>
           </div>
-          <span style={{ marginLeft: 'auto', background: 'rgba(59, 130, 246, 0.15)', color: '#60A5FA', padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
+          <span style={{ marginLeft: 'auto', background: 'rgba(59, 130, 246, 0.15)', color: 'var(--semantic-blue)', padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
             {menChairs.filter((c) => c.active).length} / {menChairs.length} Active
           </span>
         </div>
@@ -348,14 +348,14 @@ export default function AdminChairManagementPage() {
               <div
                 key={chair.id}
                 style={{
-                  background: '#10141E',
-                  border: chair.active ? '1.5px solid rgba(212, 175, 55, 0.3)' : '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'var(--surface-card)',
+                  border: chair.active ? '1.5px solid var(--border-gold)' : '1px solid var(--border-card)',
                   borderRadius: '12px',
                   padding: '18px',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '14px',
-                  boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
+                  boxShadow: 'var(--shadow-md)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -364,8 +364,8 @@ export default function AdminChairManagementPage() {
                       🪑
                     </div>
                     <div>
-                      <div style={{ fontSize: '16px', fontWeight: 800, color: '#FFFFFF' }}>{chair.name}</div>
-                      <div style={{ fontSize: '11px', color: '#60A5FA', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+                      <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-strong)' }}>{chair.name}</div>
+                      <div style={{ fontSize: '11px', color: 'var(--semantic-blue)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
                         Men's Section
                       </div>
                     </div>
@@ -389,7 +389,7 @@ export default function AdminChairManagementPage() {
                         padding: '3px 10px',
                         borderRadius: '12px',
                         background: chair.active ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                        color: chair.active ? '#4ADE80' : '#F87171',
+                        color: chair.active ? 'var(--semantic-green)' : 'var(--semantic-red)',
                         border: chair.active ? '1px solid rgba(34, 197, 94, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
                       }}
                       title="Click to toggle Active / Inactive"
@@ -400,17 +400,17 @@ export default function AdminChairManagementPage() {
                 </div>
 
                 {/* Assigned Staff Box */}
-                <div style={{ background: '#141A27', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px', padding: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-subtle-line)', borderRadius: '8px', padding: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'linear-gradient(135deg, #F6C926, #B38F24)', color: '#0A0D14', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '15px', flexShrink: 0 }}>
                     {staff ? staff.name.charAt(0) : '?'}
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Assigned Staff Member:</div>
-                    <div style={{ fontSize: '14px', fontWeight: 700, color: staff ? '#FFFFFF' : '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div style={{ fontSize: '14px', fontWeight: 700, color: staff ? 'var(--text-strong)' : 'var(--text-dim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {staff ? staff.name : 'No Staff Assigned'}
                     </div>
                     {staff && (
-                      <div style={{ fontSize: '11px', color: 'var(--gold-400)' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--text-accent)' }}>
                         {staff.role} {staff.phone ? `• ${staff.phone}` : ''}
                       </div>
                     )}
@@ -433,7 +433,7 @@ export default function AdminChairManagementPage() {
                       type="button"
                       onClick={() => handleOpenEditStaff(staff)}
                       className="btn btn-outline btn-sm"
-                      style={{ fontSize: '11.5px', fontWeight: 600, padding: '7px 8px', color: 'var(--gold-400)', borderColor: 'rgba(212,175,55,0.3)' }}
+                      style={{ fontSize: '11.5px', fontWeight: 600, padding: '7px 8px', color: 'var(--text-accent)', borderColor: 'var(--border-gold)' }}
                       title="Edit this staff member's name, phone, role, joining date"
                     >
                       👤 Edit Staff
@@ -453,14 +453,14 @@ export default function AdminChairManagementPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <span style={{ fontSize: '22px' }}>👩</span>
           <div>
-            <h2 style={{ fontSize: '16px', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
               WOMEN'S SALON CHAIRS
             </h2>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               Workstations dedicated to Hair Spa, Styling, Smoothening &amp; Beauty (Chairs 1–2)
             </div>
           </div>
-          <span style={{ marginLeft: 'auto', background: 'rgba(236, 72, 153, 0.15)', color: '#F472B6', padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
+          <span style={{ marginLeft: 'auto', background: 'rgba(236, 72, 153, 0.15)', color: 'var(--semantic-pink)', padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 700 }}>
             {womenChairs.filter((c) => c.active).length} / {womenChairs.length} Active
           </span>
         </div>
@@ -472,14 +472,14 @@ export default function AdminChairManagementPage() {
               <div
                 key={chair.id}
                 style={{
-                  background: '#10141E',
-                  border: chair.active ? '1.5px solid rgba(236, 72, 153, 0.35)' : '1px solid rgba(255, 255, 255, 0.08)',
+                  background: 'var(--surface-card)',
+                  border: chair.active ? '1.5px solid rgba(236, 72, 153, 0.35)' : '1px solid var(--border-card)',
                   borderRadius: '12px',
                   padding: '18px',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '14px',
-                  boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
+                  boxShadow: 'var(--shadow-md)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -488,8 +488,8 @@ export default function AdminChairManagementPage() {
                       🪑
                     </div>
                     <div>
-                      <div style={{ fontSize: '16px', fontWeight: 800, color: '#FFFFFF' }}>{chair.name}</div>
-                      <div style={{ fontSize: '11px', color: '#F472B6', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+                      <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-strong)' }}>{chair.name}</div>
+                      <div style={{ fontSize: '11px', color: 'var(--semantic-pink)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
                         Women's Section
                       </div>
                     </div>
@@ -513,7 +513,7 @@ export default function AdminChairManagementPage() {
                         padding: '3px 10px',
                         borderRadius: '12px',
                         background: chair.active ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                        color: chair.active ? '#4ADE80' : '#F87171',
+                        color: chair.active ? 'var(--semantic-green)' : 'var(--semantic-red)',
                         border: chair.active ? '1px solid rgba(34, 197, 94, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
                       }}
                       title="Click to toggle Active / Inactive"
@@ -524,17 +524,17 @@ export default function AdminChairManagementPage() {
                 </div>
 
                 {/* Assigned Staff Box */}
-                <div style={{ background: '#141A27', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '8px', padding: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ background: 'var(--surface-elevated)', border: '1px solid var(--border-subtle-line)', borderRadius: '8px', padding: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'linear-gradient(135deg, #EC4899, #BE185D)', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '15px', flexShrink: 0 }}>
                     {staff ? staff.name.charAt(0) : '?'}
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Assigned Staff Member:</div>
-                    <div style={{ fontSize: '14px', fontWeight: 700, color: staff ? '#FFFFFF' : '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div style={{ fontSize: '14px', fontWeight: 700, color: staff ? 'var(--text-strong)' : 'var(--text-dim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {staff ? staff.name : 'No Staff Assigned'}
                     </div>
                     {staff && (
-                      <div style={{ fontSize: '11px', color: '#F472B6' }}>
+                      <div style={{ fontSize: '11px', color: 'var(--semantic-pink)' }}>
                         {staff.role} {staff.phone ? `• ${staff.phone}` : ''}
                       </div>
                     )}
@@ -557,7 +557,7 @@ export default function AdminChairManagementPage() {
                       type="button"
                       onClick={() => handleOpenEditStaff(staff)}
                       className="btn btn-outline btn-sm"
-                      style={{ fontSize: '11.5px', fontWeight: 600, padding: '7px 8px', color: '#F472B6', borderColor: 'rgba(236,72,153,0.3)' }}
+                      style={{ fontSize: '11.5px', fontWeight: 600, padding: '7px 8px', color: 'var(--semantic-pink)', borderColor: 'rgba(236,72,153,0.3)' }}
                       title="Edit this staff member's name, phone, role, joining date"
                     >
                       👤 Edit Staff
@@ -577,17 +577,18 @@ export default function AdminChairManagementPage() {
         <div className="thermal-modal-backdrop">
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-input)',
               borderRadius: '12px',
               width: '100%',
               maxWidth: '460px',
               padding: '24px',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                   Assign Staff to {assignModalChair.name}
                 </h3>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -612,10 +613,10 @@ export default function AdminChairManagementPage() {
                 onChange={(e) => setSelectedStaffId(e.target.value)}
                 style={{
                   width: '100%',
-                  background: '#121723',
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  background: 'var(--surface-panel)',
+                  border: '1px solid var(--border-input)',
                   borderRadius: '6px',
-                  color: '#FFF',
+                  color: 'var(--text-strong)',
                   padding: '10px 12px',
                   fontSize: '13px',
                 }}
@@ -661,19 +662,20 @@ export default function AdminChairManagementPage() {
         <div className="thermal-modal-backdrop">
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-input)',
               borderRadius: '12px',
               width: '100%',
               maxWidth: '500px',
               padding: '24px',
               maxHeight: '90vh',
               overflowY: 'auto',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                   Edit Staff: {editStaffModal.name}
                 </h3>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -702,10 +704,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setEditStaffForm({ ...editStaffForm, name: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -723,10 +725,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setEditStaffForm({ ...editStaffForm, role: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -745,10 +747,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setEditStaffForm({ ...editStaffForm, phone: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -764,10 +766,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setEditStaffForm({ ...editStaffForm, section: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -790,10 +792,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setEditStaffForm({ ...editStaffForm, joiningDate: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -809,10 +811,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setEditStaffForm({ ...editStaffForm, status: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -834,10 +836,10 @@ export default function AdminChairManagementPage() {
                   onChange={(e) => setEditStaffForm({ ...editStaffForm, specialties: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -854,10 +856,10 @@ export default function AdminChairManagementPage() {
                   onChange={(e) => setEditStaffForm({ ...editStaffForm, notes: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                     resize: 'none',
@@ -895,16 +897,17 @@ export default function AdminChairManagementPage() {
         <div className="thermal-modal-backdrop">
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-input)',
               borderRadius: '12px',
               width: '100%',
               maxWidth: '460px',
               padding: '24px',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 {chairModal.mode === 'add' ? '+ Add New Chair' : `Edit ${chairModal.chair?.name}`}
               </h3>
               <button
@@ -929,10 +932,10 @@ export default function AdminChairManagementPage() {
                   onChange={(e) => setChairForm({ ...chairForm, name: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -949,10 +952,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setChairForm({ ...chairForm, section: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -972,10 +975,10 @@ export default function AdminChairManagementPage() {
                     onChange={(e) => setChairForm({ ...chairForm, sortOrder: Number(e.target.value) || 1 })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -984,7 +987,7 @@ export default function AdminChairManagementPage() {
               </div>
 
               <div style={{ marginBottom: '18px' }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', color: '#FFF' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', color: 'var(--text-strong)' }}>
                   <input
                     type="checkbox"
                     checked={chairForm.active}

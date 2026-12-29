@@ -66,7 +66,7 @@ export default function Logo({
               fontWeight: 800,
               fontSize: size === 'sm' ? '18px' : size === 'md' ? '22px' : size === 'lg' ? '26px' : '32px',
               lineHeight: 1.05,
-              color: isDarkText ? '#111827' : '#FFFFFF',
+              color: isDarkText ? '#111827' : 'var(--text-strong)',
               letterSpacing: '-0.01em',
               display: 'flex',
               alignItems: 'baseline',
@@ -74,7 +74,7 @@ export default function Logo({
             }}
           >
             <span>Hair</span>
-            <span style={{ color: '#F6C926' }}>Mart</span>
+            <span style={{ color: isDarkText ? '#B8860B' : 'var(--gold-highlight)' }}>Mart</span>
           </div>
 
           {/* "Studio" in flowing elegant script */}
@@ -85,7 +85,7 @@ export default function Logo({
               fontWeight: 600,
               fontSize: size === 'sm' ? '12px' : size === 'md' ? '14px' : size === 'lg' ? '17px' : '20px',
               lineHeight: 1,
-              color: '#F6C926',
+              color: isDarkText ? '#B8860B' : 'var(--gold-highlight)',
               marginTop: '1px',
               marginBottom: '2px',
               letterSpacing: '0.04em',
@@ -102,7 +102,7 @@ export default function Logo({
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.18em',
-              color: isDarkText ? '#4B5563' : '#E5E7EB',
+              color: isDarkText ? '#4B5563' : 'var(--text-body)',
               lineHeight: 1,
             }}
           >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import HairMartChatbot from "@/components/HairMartChatbot";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "Hair Mart Studio — Unisex Family Salon | Surathkal, Mangalore",
@@ -13,19 +14,24 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('hairmart_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='light'?'#F4F6F9':'#080A0D');}}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#080A0D" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        {children}
-        <HairMartChatbot />
+        <ThemeProvider>
+          {children}
+          <HairMartChatbot />
+        </ThemeProvider>
       </body>
     </html>
   );

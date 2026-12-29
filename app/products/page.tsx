@@ -145,9 +145,9 @@ export default function ProductsPage() {
                     fontWeight: 600,
                     cursor: 'pointer',
                     transition: 'all 0.2s',
-                    background: selectedCategory === cat ? 'var(--gold-400)' : '#121723',
-                    color: selectedCategory === cat ? '#0A0D14' : '#E2E8F0',
-                    border: selectedCategory === cat ? '1px solid var(--gold-400)' : '1px solid rgba(255,255,255,0.08)',
+                    background: selectedCategory === cat ? 'var(--gold-400)' : 'var(--surface-panel)',
+                    color: selectedCategory === cat ? '#0A0D14' : 'var(--text-body)',
+                    border: selectedCategory === cat ? '1px solid var(--gold-400)' : '1px solid var(--border-card)',
                   }}
                 >
                   {cat}
@@ -163,10 +163,10 @@ export default function ProductsPage() {
                   value={selectedBrand}
                   onChange={(e) => setSelectedBrand(e.target.value)}
                   style={{
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '6px 12px',
                     fontSize: '12.5px',
                   }}
@@ -220,7 +220,7 @@ export default function ProductsPage() {
                       <div style={{ marginTop: '12px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                         <span className="badge badge-gold">✦ {product.category}</span>
                         {product.price && product.price > 0 && (
-                          <span className="badge badge-neutral" style={{ color: '#4ADE80', fontWeight: 700 }}>
+                          <span className="badge badge-neutral" style={{ color: 'var(--semantic-green)', fontWeight: 700 }}>
                             ₹{product.price}
                           </span>
                         )}

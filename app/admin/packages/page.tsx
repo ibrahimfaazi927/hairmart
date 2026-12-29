@@ -131,7 +131,7 @@ export default function AdminPackagesPage() {
             <div key={pkg.id} className="card-premium">
               <div className="flex items-center justify-between mb-2">
                 <span className="badge badge-gold">Package</span>
-                <strong style={{ color: 'var(--gold-400)' }}>₹{pkg.price} (Internal)</strong>
+                <strong style={{ color: 'var(--text-accent)' }}>₹{pkg.price} (Internal)</strong>
               </div>
               <h2 className="heading-sm mb-2">{pkg.name}</h2>
               <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', marginBottom: 'var(--space-4)', minHeight: '40px' }}>

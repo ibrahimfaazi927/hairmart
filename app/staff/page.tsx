@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import ThemeToggle from '@/components/ThemeToggle';
 import { parseSessionsFromRecord } from '@/lib/attendanceSessions';
 
 interface StaffProfile {
@@ -219,8 +220,8 @@ export default function StaffAttendanceTerminalPage() {
     <div
       style={{
         minHeight: '100vh',
-        background: '#07090E',
-        color: '#FFFFFF',
+        background: 'var(--surface-page-alt)',
+        color: 'var(--text-strong)',
         padding: '24px 16px 60px 16px',
         display: 'flex',
         flexDirection: 'column',
@@ -236,60 +237,63 @@ export default function StaffAttendanceTerminalPage() {
             alignItems: 'center',
             marginBottom: '20px',
             paddingBottom: '16px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid var(--border-card)',
           }}
         >
           <div>
-            <div style={{ fontSize: '11px', color: 'var(--gold-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <div style={{ fontSize: '11px', color: 'var(--text-accent)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               HAIR MART UNISEX SALON
             </div>
-            <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '2px 0 0 0', color: '#FFF' }}>
+            <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '2px 0 0 0', color: 'var(--text-strong)' }}>
               Staff Attendance Terminal
             </h1>
           </div>
 
-          {/* Exit / Return to Admin Panel */}
-          <Link
-            href="/admin"
-            style={{
-              fontSize: '12px',
-              color: '#CBD5E1',
-              textDecoration: 'none',
-              padding: '6px 14px',
-              borderRadius: '8px',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              background: 'rgba(255, 255, 255, 0.05)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontWeight: 600,
-              transition: 'background 0.2s',
-            }}
-          >
-            <span>⚙️</span>
-            <span>Admin Panel →</span>
-          </Link>
+          {/* Theme Toggle & Exit / Return to Admin Panel */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <ThemeToggle compact />
+            <Link
+              href="/admin"
+              style={{
+                fontSize: '12px',
+                color: 'var(--text-soft)',
+                textDecoration: 'none',
+                padding: '6px 14px',
+                borderRadius: '8px',
+                border: '1px solid var(--border-input)',
+                background: 'var(--surface-hover)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontWeight: 600,
+                transition: 'background 0.2s',
+              }}
+            >
+              <span>⚙️</span>
+              <span>Admin Panel →</span>
+            </Link>
+          </div>
         </div>
 
         {/* Live Clock Card */}
         <div
           style={{
-            background: '#0D111A',
-            border: '1px solid rgba(212, 175, 55, 0.25)',
+            background: 'var(--surface-input-alt)',
+            border: '1px solid var(--border-gold)',
             borderRadius: '12px',
             padding: '16px 20px',
             marginBottom: '20px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
+            boxShadow: 'var(--shadow-md)',
           }}
         >
           <div>
             <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               CURRENT DATE &amp; TIME
             </div>
-            <div style={{ fontSize: '14px', fontWeight: 600, color: '#FFF', marginTop: '2px' }}>
+            <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-strong)', marginTop: '2px' }}>
               {new Date().toLocaleDateString('en-IN', {
                 weekday: 'long',
                 day: 'numeric',
@@ -298,7 +302,7 @@ export default function StaffAttendanceTerminalPage() {
               })}
             </div>
           </div>
-          <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--gold-400)', fontVariantNumeric: 'tabular-nums' }}>
+          <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-accent)', fontVariantNumeric: 'tabular-nums' }}>
             {currentTimeStr || '00:00:00 AM'}
           </div>
         </div>
@@ -314,7 +318,7 @@ export default function StaffAttendanceTerminalPage() {
               fontWeight: 600,
               background: notice.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
               border: notice.type === 'success' ? '1px solid #22C55E' : '1px solid #EF4444',
-              color: notice.type === 'success' ? '#4ADE80' : '#F87171',
+              color: notice.type === 'success' ? 'var(--semantic-green)' : 'var(--semantic-red)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -335,14 +339,14 @@ export default function StaffAttendanceTerminalPage() {
         {!selectedStaff ? (
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-card)',
               borderRadius: '14px',
               padding: '24px',
-              boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+              boxShadow: 'var(--shadow-md)',
             }}
           >
-            <h2 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', marginBottom: '6px' }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', marginBottom: '6px' }}>
               Select Your Profile to Mark Attendance
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '20px' }}>
@@ -361,8 +365,8 @@ export default function StaffAttendanceTerminalPage() {
                     type="button"
                     onClick={() => setSelectedStaff(s)}
                     style={{
-                      background: '#121723',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '10px',
                       padding: '14px',
                       display: 'flex',
@@ -391,10 +395,10 @@ export default function StaffAttendanceTerminalPage() {
                       {s.name.charAt(0)}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#FFFFFF' }}>{s.name}</div>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-strong)' }}>{s.name}</div>
                       <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{s.role}</div>
                       {s.chair && (
-                        <div style={{ fontSize: '11px', color: 'var(--gold-400)', marginTop: '2px' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-accent)', marginTop: '2px' }}>
                           🪑 {s.chair.name} ({s.chair.section === 'men' ? "Men's" : "Women's"})
                         </div>
                       )}
@@ -411,8 +415,8 @@ export default function StaffAttendanceTerminalPage() {
             {/* Active Staff Card */}
             <div
               style={{
-                background: '#0E121B',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--border-card)',
                 borderRadius: '14px',
                 padding: '20px',
                 marginBottom: '20px',
@@ -442,10 +446,10 @@ export default function StaffAttendanceTerminalPage() {
                   {selectedStaff.name.charAt(0)}
                 </div>
                 <div>
-                  <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFF' }}>{selectedStaff.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--gold-400)', fontWeight: 600 }}>
+                  <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-strong)' }}>{selectedStaff.name}</div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-accent)', fontWeight: 600 }}>
                     {selectedStaff.role} •{' '}
-                    <span style={{ color: selectedStaff.chair ? '#60A5FA' : 'var(--text-muted)' }}>
+                    <span style={{ color: selectedStaff.chair ? 'var(--semantic-blue)' : 'var(--text-muted)' }}>
                       {selectedStaff.chair ? `🪑 ${selectedStaff.chair.name} (${selectedStaff.chair.section})` : 'No Chair Assigned'}
                     </span>
                   </div>
@@ -474,12 +478,12 @@ export default function StaffAttendanceTerminalPage() {
                   ? 'rgba(34, 197, 94, 0.12)'
                   : isWalkedOutBreak
                   ? 'rgba(234, 179, 8, 0.12)'
-                  : 'rgba(255, 255, 255, 0.05)',
+                  : 'var(--surface-hover)',
                 border: isCurrentlyWorking
                   ? '1.5px solid rgba(34, 197, 94, 0.4)'
                   : isWalkedOutBreak
                   ? '1.5px solid rgba(234, 179, 8, 0.4)'
-                  : '1px solid rgba(255, 255, 255, 0.1)',
+                  : '1px solid var(--border-input)',
                 borderRadius: '14px',
                 padding: '24px',
                 marginBottom: '22px',
@@ -492,13 +496,13 @@ export default function StaffAttendanceTerminalPage() {
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
-                  color: isCurrentlyWorking ? '#4ADE80' : isWalkedOutBreak ? '#FACC15' : 'var(--text-muted)',
+                  color: isCurrentlyWorking ? 'var(--semantic-green)' : isWalkedOutBreak ? 'var(--semantic-amber)' : 'var(--text-muted)',
                 }}
               >
                 TODAY'S SHIFT STATUS
               </div>
 
-              <div style={{ fontSize: '24px', fontWeight: 800, color: '#FFF', margin: '6px 0 10px 0' }}>
+              <div style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-strong)', margin: '6px 0 10px 0' }}>
                 {isCurrentlyWorking
                   ? '🟢 Currently on Duty (Present)'
                   : isWalkedOutBreak
@@ -509,11 +513,11 @@ export default function StaffAttendanceTerminalPage() {
               <div style={{ fontSize: '14px', color: 'var(--text-secondary)', display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap', alignItems: 'center' }}>
                 <div>
                   {isCurrentlyWorking ? 'Walk In Time:' : 'Latest Walk In:'}{' '}
-                  <b style={{ color: hasStartedToday ? '#4ADE80' : 'var(--text-muted)', fontSize: '15px' }}>
+                  <b style={{ color: hasStartedToday ? 'var(--semantic-green)' : 'var(--text-muted)', fontSize: '15px' }}>
                     {currentWalkInTime || '—'}
                   </b>
                   {sessions.length > 1 && (
-                    <span style={{ fontSize: '11px', color: 'var(--gold-400)', marginLeft: '6px', fontWeight: 600 }}>
+                    <span style={{ fontSize: '11px', color: 'var(--text-accent)', marginLeft: '6px', fontWeight: 600 }}>
                       (Session {currentSessionNum})
                     </span>
                   )}
@@ -530,7 +534,7 @@ export default function StaffAttendanceTerminalPage() {
 
                 <div>
                   Latest Walk Out:{' '}
-                  <b style={{ color: isWalkedOutBreak ? '#FACC15' : 'var(--text-muted)' }}>
+                  <b style={{ color: isWalkedOutBreak ? 'var(--semantic-amber)' : 'var(--text-muted)' }}>
                     {todayAttendance?.checkOut || (isCurrentlyWorking ? 'Working Now' : '—')}
                   </b>
                 </div>
@@ -538,7 +542,7 @@ export default function StaffAttendanceTerminalPage() {
                 {todayAttendance?.duration && (
                   <div>
                     Working Duration:{' '}
-                    <b style={{ color: 'var(--gold-400)' }}>{todayAttendance.duration}</b>
+                    <b style={{ color: 'var(--text-accent)' }}>{todayAttendance.duration}</b>
                   </div>
                 )}
               </div>
@@ -549,7 +553,7 @@ export default function StaffAttendanceTerminalPage() {
                   style={{
                     marginTop: '12px',
                     padding: '8px 12px',
-                    background: 'rgba(0,0,0,0.3)',
+                    background: 'var(--surface-pill)',
                     borderRadius: '6px',
                     fontSize: '12px',
                     color: 'var(--text-muted)',
@@ -569,9 +573,9 @@ export default function StaffAttendanceTerminalPage() {
                 onClick={handleWalkIn}
                 style={{
                   background: isCurrentlyWorking
-                    ? 'rgba(255, 255, 255, 0.04)'
+                    ? 'var(--surface-hover)'
                     : 'linear-gradient(135deg, #15803D 0%, #16A34A 100%)',
-                  border: isCurrentlyWorking ? '1px solid rgba(255,255,255,0.08)' : '2px solid #22C55E',
+                  border: isCurrentlyWorking ? '1px solid var(--border-card)' : '2px solid #22C55E',
                   borderRadius: '14px',
                   padding: '24px 16px',
                   cursor: isCurrentlyWorking || actionLoading ? 'not-allowed' : 'pointer',
@@ -604,9 +608,9 @@ export default function StaffAttendanceTerminalPage() {
                 onClick={handleWalkOut}
                 style={{
                   background: !isCurrentlyWorking
-                    ? 'rgba(255, 255, 255, 0.04)'
+                    ? 'var(--surface-hover)'
                     : 'linear-gradient(135deg, #DC2626 0%, #EA580C 100%)',
-                  border: !isCurrentlyWorking ? '1px solid rgba(255,255,255,0.08)' : '2px solid #EF4444',
+                  border: !isCurrentlyWorking ? '1px solid var(--border-card)' : '2px solid #EF4444',
                   borderRadius: '14px',
                   padding: '24px 16px',
                   cursor: !isCurrentlyWorking || actionLoading ? 'not-allowed' : 'pointer',
@@ -636,8 +640,8 @@ export default function StaffAttendanceTerminalPage() {
             {/* Attendance Rules Box */}
             <div
               style={{
-                background: '#0D111A',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
+                background: 'var(--surface-input-alt)',
+                border: '1px solid var(--border-subtle-line)',
                 borderRadius: '10px',
                 padding: '14px 18px',
                 marginBottom: '28px',
@@ -646,7 +650,7 @@ export default function StaffAttendanceTerminalPage() {
                 lineHeight: 1.6,
               }}
             >
-              <div style={{ color: 'var(--gold-400)', fontWeight: 700, marginBottom: '4px' }}>
+              <div style={{ color: 'var(--text-accent)', fontWeight: 700, marginBottom: '4px' }}>
                 📌 Automatic Time-Capture Policy:
               </div>
               • Clicking <b>[ WALK IN ]</b> automatically records your exact check-in time from the system clock.<br />
@@ -657,20 +661,20 @@ export default function StaffAttendanceTerminalPage() {
             {/* Staff Attendance History Table */}
             <div
               style={{
-                background: '#0E121B',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--border-card)',
                 borderRadius: '12px',
                 padding: '20px',
               }}
             >
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#FFF', margin: '0 0 14px 0' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 14px 0' }}>
                 Your Recent Attendance Logs
               </h3>
 
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                   <thead>
-                    <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', color: 'var(--text-muted)', fontSize: '11px', textTransform: 'uppercase', textAlign: 'left' }}>
+                    <tr style={{ borderBottom: '1px solid var(--border-card)', color: 'var(--text-muted)', fontSize: '11px', textTransform: 'uppercase', textAlign: 'left' }}>
                       <th style={{ padding: '8px 10px' }}>Date</th>
                       <th style={{ padding: '8px 10px' }}>Walk In</th>
                       <th style={{ padding: '8px 10px' }}>Walk Out</th>
@@ -687,8 +691,8 @@ export default function StaffAttendanceTerminalPage() {
                       </tr>
                     ) : (
                       history.map((h) => (
-                        <tr key={h.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
-                          <td style={{ padding: '12px 10px', color: '#FFF', fontWeight: 600 }}>
+                        <tr key={h.id} style={{ borderBottom: '1px solid var(--border-faint)' }}>
+                          <td style={{ padding: '12px 10px', color: 'var(--text-strong)', fontWeight: 600 }}>
                             {new Date(h.date).toLocaleDateString('en-IN', {
                               day: 'numeric',
                               month: 'short',
@@ -701,7 +705,7 @@ export default function StaffAttendanceTerminalPage() {
                           <td style={{ padding: '12px 10px', color: 'var(--text-secondary)' }}>
                             {h.checkOut || '—'}
                           </td>
-                          <td style={{ padding: '12px 10px', color: 'var(--gold-400)', fontWeight: 600 }}>
+                          <td style={{ padding: '12px 10px', color: 'var(--text-accent)', fontWeight: 600 }}>
                             {h.duration || '—'}
                           </td>
                           <td style={{ padding: '12px 10px' }}>
@@ -719,10 +723,10 @@ export default function StaffAttendanceTerminalPage() {
                                     : 'rgba(212,175,55,0.15)',
                                 color:
                                   h.status === 'Present'
-                                    ? '#4ADE80'
+                                    ? 'var(--semantic-green)'
                                     : h.status === 'Absent'
-                                    ? '#F87171'
-                                    : 'var(--gold-400)',
+                                    ? 'var(--semantic-red)'
+                                    : 'var(--text-accent)',
                               }}
                             >
                               {h.status}

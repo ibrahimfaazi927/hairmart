@@ -179,7 +179,7 @@ export default function AdminCustomersCRMPage() {
       {/* Top Header & Search */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Customer Management &amp; CRM
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -198,15 +198,15 @@ export default function AdminCustomersCRMPage() {
       </div>
 
       {/* Filter and Search Bar matching screenshot */}
-      <div style={{ background: '#0F131D', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', background: '#090B10', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '6px', padding: '0 12px', minWidth: '320px' }}>
+      <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', background: 'var(--surface-input)', border: '1px solid var(--border-input)', borderRadius: '6px', padding: '0 12px', minWidth: '320px' }}>
           <span style={{ color: 'var(--text-muted)', marginRight: '8px' }}>🔍</span>
           <input
             type="text"
             placeholder="Search by name, phone or ID..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ width: '100%', background: 'transparent', border: 'none', color: '#FFF', padding: '10px 0', fontSize: '13px', outline: 'none' }}
+            style={{ width: '100%', background: 'transparent', border: 'none', color: 'var(--text-strong)', padding: '10px 0', fontSize: '13px', outline: 'none' }}
           />
         </div>
 
@@ -261,14 +261,14 @@ export default function AdminCustomersCRMPage() {
                         {c.name.charAt(0).toUpperCase()}
                       </div>
                       <div>
-                        <div style={{ fontWeight: 600, color: '#FFF', fontSize: '14px' }}>{c.name}</div>
+                        <div style={{ fontWeight: 600, color: 'var(--text-strong)', fontSize: '14px' }}>{c.name}</div>
                         <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{c.totalVisits} visits • {c.lastService}</div>
                       </div>
                     </div>
                   </td>
                   <td style={{ color: 'var(--text-secondary)' }}>{c.phone}</td>
                   <td style={{ color: 'var(--text-muted)' }}>{c.lastVisit}</td>
-                  <td style={{ fontWeight: 700, color: 'var(--gold-400)' }}>
+                  <td style={{ fontWeight: 700, color: 'var(--text-accent)' }}>
                     ₹{c.totalSpent.toLocaleString('en-IN')}
                   </td>
                   <td>
@@ -329,7 +329,7 @@ export default function AdminCustomersCRMPage() {
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                    <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                       {selectedCustomer.name}
                     </h3>
                     <span className={`pos-client-badge ${selectedCustomer.status}`}>
@@ -354,21 +354,21 @@ export default function AdminCustomersCRMPage() {
             <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {/* Metrics row */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
-                <div style={{ background: '#121723', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ background: 'var(--surface-panel)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-subtle-line)' }}>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Total Spending</div>
-                  <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--gold-400)', marginTop: '2px' }}>
+                  <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-accent)', marginTop: '2px' }}>
                     ₹{selectedCustomer.totalSpent.toLocaleString('en-IN')}
                   </div>
                 </div>
-                <div style={{ background: '#121723', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ background: 'var(--surface-panel)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-subtle-line)' }}>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Visits</div>
-                  <div style={{ fontSize: '18px', fontWeight: 700, color: '#FFF', marginTop: '2px' }}>
+                  <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-strong)', marginTop: '2px' }}>
                     {selectedCustomer.totalVisits} visits
                   </div>
                 </div>
-                <div style={{ background: '#121723', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ background: 'var(--surface-panel)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-subtle-line)' }}>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Last Visit</div>
-                  <div style={{ fontSize: '15px', fontWeight: 600, color: '#FFF', marginTop: '4px' }}>
+                  <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-strong)', marginTop: '4px' }}>
                     {selectedCustomer.lastVisit}
                   </div>
                 </div>
@@ -376,26 +376,26 @@ export default function AdminCustomersCRMPage() {
 
               {/* Preferences & Assigned Staff */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                <div style={{ background: '#111520', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--gold-400)', marginBottom: '8px' }}>
+                <div style={{ background: 'var(--surface-card-alt)', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle-line)' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-accent)', marginBottom: '8px' }}>
                     ⭐ Favourite Services
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                     {selectedCustomer.favouriteServices.map((f, i) => (
-                      <span key={i} style={{ fontSize: '11px', background: 'rgba(255,255,255,0.06)', padding: '3px 8px', borderRadius: '4px', color: '#FFF' }}>
+                      <span key={i} style={{ fontSize: '11px', background: 'var(--surface-pill)', padding: '3px 8px', borderRadius: '4px', color: 'var(--text-strong)' }}>
                         {f}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div style={{ background: '#111520', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--gold-400)', marginBottom: '8px' }}>
+                <div style={{ background: 'var(--surface-card-alt)', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle-line)' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-accent)', marginBottom: '8px' }}>
                     ✂️ Staff Who Served Them
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                     {selectedCustomer.staffAttribution.map((st, i) => (
-                      <span key={i} style={{ fontSize: '11px', background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)', padding: '3px 8px', borderRadius: '4px', color: 'var(--gold-300)' }}>
+                      <span key={i} style={{ fontSize: '11px', background: 'rgba(212,175,55,0.12)', border: '1px solid var(--border-gold)', padding: '3px 8px', borderRadius: '4px', color: 'var(--text-accent)' }}>
                         {st}
                       </span>
                     ))}
@@ -404,11 +404,11 @@ export default function AdminCustomersCRMPage() {
               </div>
 
               {/* Notes */}
-              <div style={{ background: '#111520', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: 'var(--surface-card-alt)', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle-line)' }}>
                 <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '4px' }}>
                   Stylist Notes &amp; Preferences:
                 </div>
-                <div style={{ fontSize: '13px', color: '#FFF' }}>
+                <div style={{ fontSize: '13px', color: 'var(--text-strong)' }}>
                   {selectedCustomer.notes || 'No specific notes recorded for this customer.'}
                 </div>
               </div>
@@ -451,9 +451,9 @@ export default function AdminCustomersCRMPage() {
          ═══════════════════════════════════════════════════════════════ */}
       {showAddModal && (
         <div className="thermal-modal-backdrop">
-          <div style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', width: '100%', maxWidth: '440px', padding: '24px' }}>
+          <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-input)', borderRadius: '12px', width: '100%', maxWidth: '440px', padding: '24px', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 + Add New Client
               </h3>
               <button
@@ -474,7 +474,7 @@ export default function AdminCustomersCRMPage() {
                   placeholder="e.g. Rahul Nair"
                   value={newCust.name}
                   onChange={(e) => setNewCust({ ...newCust, name: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -486,7 +486,7 @@ export default function AdminCustomersCRMPage() {
                   placeholder="+91 98765 43210"
                   value={newCust.phone}
                   onChange={(e) => setNewCust({ ...newCust, phone: e.target.value, whatsapp: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -495,7 +495,7 @@ export default function AdminCustomersCRMPage() {
                 <select
                   value={newCust.status}
                   onChange={(e) => setNewCust({ ...newCust, status: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 >
                   <option value="new">New</option>
                   <option value="regular">Regular</option>
@@ -510,7 +510,7 @@ export default function AdminCustomersCRMPage() {
                   placeholder="Preferences, allergy, or hair style requests"
                   value={newCust.notes}
                   onChange={(e) => setNewCust({ ...newCust, notes: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
                 />
               </div>
 
@@ -528,9 +528,9 @@ export default function AdminCustomersCRMPage() {
          ═══════════════════════════════════════════════════════════════ */}
       {showEditModal && selectedCustomer && (
         <div className="thermal-modal-backdrop">
-          <div style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', width: '100%', maxWidth: '440px', padding: '24px' }}>
+          <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-input)', borderRadius: '12px', width: '100%', maxWidth: '440px', padding: '24px', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 Edit Client: {selectedCustomer.name}
               </h3>
               <button
@@ -550,7 +550,7 @@ export default function AdminCustomersCRMPage() {
                   required
                   value={editForm.name}
                   onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -561,7 +561,7 @@ export default function AdminCustomersCRMPage() {
                   required
                   value={editForm.phone}
                   onChange={(e) => setEditForm({ ...editForm, phone: e.target.value, whatsapp: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -570,7 +570,7 @@ export default function AdminCustomersCRMPage() {
                 <select
                   value={editForm.status}
                   onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 >
                   <option value="new">New</option>
                   <option value="regular">Regular</option>
@@ -584,7 +584,7 @@ export default function AdminCustomersCRMPage() {
                   rows={2}
                   value={editForm.notes}
                   onChange={(e) => setEditForm({ ...editForm, notes: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
                 />
               </div>
 

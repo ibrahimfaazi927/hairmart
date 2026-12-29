@@ -477,7 +477,7 @@ export default function AdminStaffManagementPage() {
         }}
       >
         <div>
-          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Staff &amp; Attendance Hub
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -489,7 +489,7 @@ export default function AdminStaffManagementPage() {
           <Link
             href="/staff"
             className="btn btn-outline btn-sm"
-            style={{ fontWeight: 600, borderColor: 'var(--gold-500)', color: 'var(--gold-400)' }}
+            style={{ fontWeight: 600, borderColor: 'var(--gold-500)', color: 'var(--text-accent)' }}
           >
             ⏱️ Open Staff Terminal (Walk In/Out)
           </Link>
@@ -521,10 +521,10 @@ export default function AdminStaffManagementPage() {
         style={{
           display: 'flex',
           gap: '8px',
-          background: '#0D111A',
+          background: 'var(--surface-input-alt)',
           padding: '6px',
           borderRadius: '10px',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          border: '1px solid var(--border-card)',
           marginBottom: '22px',
           overflowX: 'auto',
         }}
@@ -610,8 +610,8 @@ export default function AdminStaffManagementPage() {
           {/* Filter Bar */}
           <div
             style={{
-              background: '#0F131D',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-card)',
               borderRadius: '10px',
               padding: '14px 18px',
               marginBottom: '20px',
@@ -626,8 +626,8 @@ export default function AdminStaffManagementPage() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                background: '#090B10',
-                border: '1px solid rgba(255,255,255,0.12)',
+                background: 'var(--surface-input)',
+                border: '1px solid var(--border-input)',
                 borderRadius: '6px',
                 padding: '0 12px',
                 minWidth: '280px',
@@ -643,7 +643,7 @@ export default function AdminStaffManagementPage() {
                   width: '100%',
                   background: 'transparent',
                   border: 'none',
-                  color: '#FFF',
+                  color: 'var(--text-strong)',
                   padding: '9px 0',
                   fontSize: '13px',
                   outline: 'none',
@@ -668,8 +668,8 @@ export default function AdminStaffManagementPage() {
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 style={{
-                  background: '#121723',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'var(--surface-panel)',
+                  border: '1px solid var(--border-input)',
                   borderRadius: '20px',
                   color: 'var(--text-secondary)',
                   padding: '6px 12px',
@@ -725,12 +725,12 @@ export default function AdminStaffManagementPage() {
                             borderRadius: '50%',
                             objectFit: 'cover',
                             border: '1.5px solid var(--gold-500)',
-                            backgroundColor: '#121723',
+                            backgroundColor: 'var(--surface-panel)',
                           }}
                         />
                       </td>
                       <td>
-                        <div style={{ fontWeight: 600, color: '#FFF', fontSize: '14px' }}>{s.name}</div>
+                        <div style={{ fontWeight: 600, color: 'var(--text-strong)', fontSize: '14px' }}>{s.name}</div>
                         <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                           {s.phone || 'No phone'}
                         </div>
@@ -750,7 +750,7 @@ export default function AdminStaffManagementPage() {
                               padding: '3px 8px',
                               borderRadius: '6px',
                               background: s.chair.section === 'men' ? 'rgba(59,130,246,0.15)' : 'rgba(236,72,153,0.15)',
-                              color: s.chair.section === 'men' ? '#60A5FA' : '#F472B6',
+                              color: s.chair.section === 'men' ? 'var(--semantic-blue)' : 'var(--semantic-pink)',
                               border: `1px solid ${s.chair.section === 'men' ? 'rgba(59,130,246,0.3)' : 'rgba(236,72,153,0.3)'}`,
                             }}
                           >
@@ -771,7 +771,7 @@ export default function AdminStaffManagementPage() {
                             fontWeight: 600,
                             background:
                               s.status === 'active' ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)',
-                            color: s.status === 'active' ? '#4ADE80' : '#F87171',
+                            color: s.status === 'active' ? 'var(--semantic-green)' : 'var(--semantic-red)',
                             border: `1px solid ${
                               s.status === 'active' ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'
                             }`,
@@ -823,7 +823,7 @@ export default function AdminStaffManagementPage() {
                             style={{
                               fontSize: '11px',
                               padding: '4px 8px',
-                              color: s.status === 'active' ? '#F87171' : '#4ADE80',
+                              color: s.status === 'active' ? 'var(--semantic-red)' : 'var(--semantic-green)',
                             }}
                           >
                             {s.status === 'active' ? 'Disable' : 'Enable'}
@@ -835,7 +835,7 @@ export default function AdminStaffManagementPage() {
                             style={{
                               fontSize: '11px',
                               padding: '4px 8px',
-                              color: '#F87171',
+                              color: 'var(--semantic-red)',
                               borderColor: 'rgba(239, 68, 68, 0.3)',
                             }}
                           >
@@ -860,8 +860,8 @@ export default function AdminStaffManagementPage() {
           {/* Attendance Controls Bar */}
           <div
             style={{
-              background: '#0F131D',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-card)',
               borderRadius: '10px',
               padding: '14px 18px',
               marginBottom: '20px',
@@ -881,10 +881,10 @@ export default function AdminStaffManagementPage() {
                 value={attendanceDate}
                 onChange={(e) => setAttendanceDate(e.target.value)}
                 style={{
-                  background: '#121723',
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  background: 'var(--surface-panel)',
+                  border: '1px solid var(--border-input)',
                   borderRadius: '6px',
-                  color: '#FFF',
+                  color: 'var(--text-strong)',
                   padding: '7px 12px',
                   fontSize: '13px',
                 }}
@@ -905,10 +905,10 @@ export default function AdminStaffManagementPage() {
                 value={attendanceStaffFilter}
                 onChange={(e) => setAttendanceStaffFilter(e.target.value)}
                 style={{
-                  background: '#121723',
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  background: 'var(--surface-panel)',
+                  border: '1px solid var(--border-input)',
                   borderRadius: '6px',
-                  color: '#FFF',
+                  color: 'var(--text-strong)',
                   padding: '7px 12px',
                   fontSize: '13px',
                 }}
@@ -932,33 +932,33 @@ export default function AdminStaffManagementPage() {
               marginBottom: '20px',
             }}
           >
-            <div style={{ background: '#10141E', padding: '14px', borderRadius: '8px', border: '1px solid rgba(34,197,94,0.25)' }}>
-              <div style={{ fontSize: '11px', color: '#4ADE80', fontWeight: 600, textTransform: 'uppercase' }}>Present</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#4ADE80', marginTop: '4px' }}>
+            <div style={{ background: 'var(--surface-card)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(34,197,94,0.25)' }}>
+              <div style={{ fontSize: '11px', color: 'var(--semantic-green)', fontWeight: 600, textTransform: 'uppercase' }}>Present</div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--semantic-green)', marginTop: '4px' }}>
                 {attendanceSummary.totalPresent}
               </div>
             </div>
-            <div style={{ background: '#10141E', padding: '14px', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.25)' }}>
-              <div style={{ fontSize: '11px', color: '#F87171', fontWeight: 600, textTransform: 'uppercase' }}>Absent</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#F87171', marginTop: '4px' }}>
+            <div style={{ background: 'var(--surface-card)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.25)' }}>
+              <div style={{ fontSize: '11px', color: 'var(--semantic-red)', fontWeight: 600, textTransform: 'uppercase' }}>Absent</div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--semantic-red)', marginTop: '4px' }}>
                 {attendanceSummary.totalAbsent}
               </div>
             </div>
-            <div style={{ background: '#10141E', padding: '14px', borderRadius: '8px', border: '1px solid rgba(234,179,8,0.25)' }}>
-              <div style={{ fontSize: '11px', color: '#FACC15', fontWeight: 600, textTransform: 'uppercase' }}>Half Day</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#FACC15', marginTop: '4px' }}>
+            <div style={{ background: 'var(--surface-card)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(234,179,8,0.25)' }}>
+              <div style={{ fontSize: '11px', color: 'var(--semantic-amber)', fontWeight: 600, textTransform: 'uppercase' }}>Half Day</div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--semantic-amber)', marginTop: '4px' }}>
                 {attendanceSummary.totalHalfDay}
               </div>
             </div>
-            <div style={{ background: '#10141E', padding: '14px', borderRadius: '8px', border: '1px solid rgba(168,85,247,0.25)' }}>
-              <div style={{ fontSize: '11px', color: '#C084FC', fontWeight: 600, textTransform: 'uppercase' }}>On Leave</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#C084FC', marginTop: '4px' }}>
+            <div style={{ background: 'var(--surface-card)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(168,85,247,0.25)' }}>
+              <div style={{ fontSize: '11px', color: 'var(--semantic-purple)', fontWeight: 600, textTransform: 'uppercase' }}>On Leave</div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--semantic-purple)', marginTop: '4px' }}>
                 {attendanceSummary.totalLeave}
               </div>
             </div>
-            <div style={{ background: '#10141E', padding: '14px', borderRadius: '8px', border: '1px solid rgba(59,130,246,0.25)' }}>
-              <div style={{ fontSize: '11px', color: '#60A5FA', fontWeight: 600, textTransform: 'uppercase' }}>Holiday</div>
-              <div style={{ fontSize: '22px', fontWeight: 800, color: '#60A5FA', marginTop: '4px' }}>
+            <div style={{ background: 'var(--surface-card)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(59,130,246,0.25)' }}>
+              <div style={{ fontSize: '11px', color: 'var(--semantic-blue)', fontWeight: 600, textTransform: 'uppercase' }}>Holiday</div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--semantic-blue)', marginTop: '4px' }}>
                 {attendanceSummary.totalHoliday}
               </div>
             </div>
@@ -1009,21 +1009,21 @@ export default function AdminStaffManagementPage() {
                       return (
                         <tr key={s.id}>
                           <td>
-                            <div style={{ fontWeight: 600, color: '#FFF' }}>{s.name}</div>
+                            <div style={{ fontWeight: 600, color: 'var(--text-strong)' }}>{s.name}</div>
                             <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{s.phone || 'No phone'}</div>
                           </td>
                           <td>
                             <div style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>{s.role}</div>
                             {s.chair && (
-                              <span style={{ fontSize: '10px', color: 'var(--gold-400)' }}>🪑 {s.chair.name}</span>
+                              <span style={{ fontSize: '10px', color: 'var(--text-accent)' }}>🪑 {s.chair.name}</span>
                             )}
                           </td>
-                          <td style={{ color: rec?.checkIn ? '#4ADE80' : 'var(--text-muted)', fontSize: '13px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
+                          <td style={{ color: rec?.checkIn ? 'var(--semantic-green)' : 'var(--text-muted)', fontSize: '13px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
                             {rec?.checkIn ? (
                               <div>
                                 <div>{rec.checkIn}</div>
                                 {sessions.length > 1 && latestSession && (
-                                  <div style={{ fontSize: '10px', color: '#94A3B8', fontWeight: 500 }}>
+                                  <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontWeight: 500 }}>
                                     Latest: {latestSession.in} (S{sessions.length})
                                   </div>
                                 )}
@@ -1035,18 +1035,18 @@ export default function AdminStaffManagementPage() {
                           <td style={{ fontSize: '13px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
                             {rec?.checkOut ? (
                               <div>
-                                <span style={{ color: '#60A5FA' }}>{rec.checkOut}</span>
+                                <span style={{ color: 'var(--semantic-blue)' }}>{rec.checkOut}</span>
                                 {sessions.length > 1 && (
-                                  <div style={{ fontSize: '10px', color: '#94A3B8', fontWeight: 500 }}>
+                                  <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontWeight: 500 }}>
                                     {sessions.length} sessions completed
                                   </div>
                                 )}
                               </div>
                             ) : isCurrentlyWorking ? (
                               <div>
-                                <span style={{ color: '#4ADE80', fontSize: '12px' }}>● On Duty</span>
+                                <span style={{ color: 'var(--semantic-green)', fontSize: '12px' }}>● On Duty</span>
                                 {sessions.length > 1 && sessions[0].out && (
-                                  <div style={{ fontSize: '10px', color: '#94A3B8', fontWeight: 500 }}>
+                                  <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontWeight: 500 }}>
                                     Break was: {sessions[0].out}
                                   </div>
                                 )}
@@ -1055,7 +1055,7 @@ export default function AdminStaffManagementPage() {
                               <span style={{ color: 'var(--text-muted)' }}>—</span>
                             )}
                           </td>
-                          <td style={{ color: 'var(--gold-400)', fontWeight: 700, fontSize: '13px' }}>
+                          <td style={{ color: 'var(--text-accent)', fontWeight: 700, fontSize: '13px' }}>
                             {displayDuration}
                           </td>
                           <td>
@@ -1074,23 +1074,23 @@ export default function AdminStaffManagementPage() {
                                     ? 'rgba(234,179,8,0.18)'
                                     : currentStatus === 'Leave'
                                     ? 'rgba(168,85,247,0.18)'
-                                    : 'rgba(255,255,255,0.06)',
+                                    : 'var(--surface-pill)',
                                 color:
                                   currentStatus === 'Present'
-                                    ? '#4ADE80'
+                                    ? 'var(--semantic-green)'
                                     : currentStatus === 'Absent'
-                                    ? '#F87171'
+                                    ? 'var(--semantic-red)'
                                     : currentStatus === 'Half Day'
-                                    ? '#FACC15'
+                                    ? 'var(--semantic-amber)'
                                     : currentStatus === 'Leave'
-                                    ? '#C084FC'
+                                    ? 'var(--semantic-purple)'
                                     : 'var(--text-muted)',
                                 border: `1px solid ${
                                   currentStatus === 'Present'
                                     ? 'rgba(34,197,94,0.3)'
                                     : currentStatus === 'Absent'
                                     ? 'rgba(239,68,68,0.3)'
-                                    : 'rgba(255,255,255,0.1)'
+                                    : 'var(--border-input)'
                                 }`,
                               }}
                             >
@@ -1105,11 +1105,11 @@ export default function AdminStaffManagementPage() {
                                     key={sess.sessionNum}
                                     style={{
                                       fontSize: '11px',
-                                      background: 'rgba(255,255,255,0.06)',
+                                      background: 'var(--surface-pill)',
                                       padding: '2px 6px',
                                       borderRadius: '4px',
-                                      border: '1px solid rgba(255,255,255,0.08)',
-                                      color: sess.out ? '#CBD5E1' : '#4ADE80',
+                                      border: '1px solid var(--border-card)',
+                                      color: sess.out ? 'var(--text-soft)' : 'var(--semantic-green)',
                                       whiteSpace: 'nowrap',
                                     }}
                                   >
@@ -1127,7 +1127,7 @@ export default function AdminStaffManagementPage() {
                                 type="button"
                                 className="btn btn-outline btn-sm"
                                 onClick={() => handleOpenCorrectAttendance(rec)}
-                                style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--gold-400)', borderColor: 'rgba(212,175,55,0.3)' }}
+                                style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--text-accent)', borderColor: 'var(--border-gold)' }}
                               >
                                 ✏️ Correct
                               </button>
@@ -1174,8 +1174,8 @@ export default function AdminStaffManagementPage() {
           {/* Leave Controls Bar */}
           <div
             style={{
-              background: '#0F131D',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-card)',
               borderRadius: '10px',
               padding: '14px 18px',
               marginBottom: '20px',
@@ -1192,10 +1192,10 @@ export default function AdminStaffManagementPage() {
                 value={leaveStaffFilter}
                 onChange={(e) => setLeaveStaffFilter(e.target.value)}
                 style={{
-                  background: '#121723',
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  background: 'var(--surface-panel)',
+                  border: '1px solid var(--border-input)',
                   borderRadius: '6px',
-                  color: '#FFF',
+                  color: 'var(--text-strong)',
                   padding: '7px 12px',
                   fontSize: '13px',
                 }}
@@ -1248,7 +1248,7 @@ export default function AdminStaffManagementPage() {
                     return (
                       <tr key={lv.id}>
                         <td>
-                          <div style={{ fontWeight: 600, color: '#FFF' }}>{lv.staff.name}</div>
+                          <div style={{ fontWeight: 600, color: 'var(--text-strong)' }}>{lv.staff.name}</div>
                           <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{lv.staff.role}</div>
                         </td>
                         <td>
@@ -1259,14 +1259,14 @@ export default function AdminStaffManagementPage() {
                               padding: '2px 8px',
                               borderRadius: '6px',
                               background: 'rgba(212,175,55,0.15)',
-                              color: 'var(--gold-400)',
-                              border: '1px solid rgba(212,175,55,0.3)',
+                              color: 'var(--text-accent)',
+                              border: '1px solid var(--border-gold)',
                             }}
                           >
                             {lv.leaveType}
                           </span>
                         </td>
-                        <td style={{ color: '#FFF', fontWeight: 600, fontSize: '13px' }}>
+                        <td style={{ color: 'var(--text-strong)', fontWeight: 600, fontSize: '13px' }}>
                           {diffDays} {diffDays === 1 ? 'day' : 'days'}
                         </td>
                         <td style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>
@@ -1291,10 +1291,10 @@ export default function AdminStaffManagementPage() {
                                   : 'rgba(234,179,8,0.15)',
                               color:
                                 lv.status === 'approved'
-                                  ? '#4ADE80'
+                                  ? 'var(--semantic-green)'
                                   : lv.status === 'rejected'
-                                  ? '#F87171'
-                                  : '#FACC15',
+                                  ? 'var(--semantic-red)'
+                                  : 'var(--semantic-amber)',
                               textTransform: 'capitalize',
                             }}
                           >
@@ -1318,17 +1318,18 @@ export default function AdminStaffManagementPage() {
         <div className="thermal-modal-backdrop">
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-input)',
               borderRadius: '12px',
               width: '100%',
               maxWidth: '460px',
               padding: '24px',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                   Correct Attendance: {correctModalRecord.staff.name}
                 </h3>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -1357,10 +1358,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setCorrectForm({ ...correctForm, checkIn: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1378,10 +1379,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setCorrectForm({ ...correctForm, checkOut: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1398,10 +1399,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setCorrectForm({ ...correctForm, status: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -1425,10 +1426,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setCorrectForm({ ...correctForm, notes: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -1465,18 +1466,19 @@ export default function AdminStaffManagementPage() {
         <div className="thermal-modal-backdrop">
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-input)',
               borderRadius: '12px',
               width: '100%',
               maxWidth: '520px',
               padding: '24px',
               maxHeight: '90vh',
               overflowY: 'auto',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 + Add New Staff Member
               </h3>
               <button
@@ -1493,7 +1495,7 @@ export default function AdminStaffManagementPage() {
               <div
                 style={{
                   marginBottom: '16px',
-                  background: '#121723',
+                  background: 'var(--surface-panel)',
                   padding: '12px',
                   borderRadius: '8px',
                   border: '1px dashed rgba(212, 175, 55, 0.3)',
@@ -1518,7 +1520,7 @@ export default function AdminStaffManagementPage() {
                   }}
                 />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '12px', fontWeight: 600, color: '#FFF', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-strong)', marginBottom: '2px' }}>
                     Staff Photo
                   </div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '8px' }}>
@@ -1558,10 +1560,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setAddForm({ ...addForm, name: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1577,10 +1579,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setAddForm({ ...addForm, role: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1607,10 +1609,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1626,10 +1628,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setAddForm({ ...addForm, section: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1650,10 +1652,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setAddForm({ ...addForm, chairId: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -1678,10 +1680,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setAddForm({ ...addForm, specialties: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -1713,18 +1715,19 @@ export default function AdminStaffManagementPage() {
         <div className="thermal-modal-backdrop">
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-input)',
               borderRadius: '12px',
               width: '100%',
               maxWidth: '520px',
               padding: '24px',
               maxHeight: '90vh',
               overflowY: 'auto',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 Edit Staff: {selectedStaff.name}
               </h3>
               <button
@@ -1741,7 +1744,7 @@ export default function AdminStaffManagementPage() {
               <div
                 style={{
                   marginBottom: '16px',
-                  background: '#121723',
+                  background: 'var(--surface-panel)',
                   padding: '12px',
                   borderRadius: '8px',
                   border: '1px dashed rgba(212, 175, 55, 0.3)',
@@ -1766,7 +1769,7 @@ export default function AdminStaffManagementPage() {
                   }}
                 />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '12px', fontWeight: 600, color: '#FFF', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-strong)', marginBottom: '2px' }}>
                     Update Photo
                   </div>
                   <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '8px' }}>
@@ -1805,10 +1808,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1826,10 +1829,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1848,10 +1851,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1867,10 +1870,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setEditForm({ ...editForm, section: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -1891,10 +1894,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setEditForm({ ...editForm, chairId: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -1918,10 +1921,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setEditForm({ ...editForm, specialties: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -1937,10 +1940,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -1975,16 +1978,17 @@ export default function AdminStaffManagementPage() {
         <div className="thermal-modal-backdrop">
           <div
             style={{
-              background: '#0E121B',
-              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'var(--surface-card)',
+              border: '1px solid var(--border-input)',
               borderRadius: '12px',
               width: '100%',
               maxWidth: '460px',
               padding: '24px',
+              boxShadow: 'var(--shadow-lg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 + Record Staff Leave
               </h3>
               <button
@@ -2007,10 +2011,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setLeaveForm({ ...leaveForm, staffId: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                   }}
@@ -2036,10 +2040,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setLeaveForm({ ...leaveForm, startDate: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -2057,10 +2061,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setLeaveForm({ ...leaveForm, endDate: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -2078,10 +2082,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setLeaveForm({ ...leaveForm, leaveType: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -2103,10 +2107,10 @@ export default function AdminStaffManagementPage() {
                     onChange={(e) => setLeaveForm({ ...leaveForm, status: e.target.value })}
                     style={{
                       width: '100%',
-                      background: '#121723',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      background: 'var(--surface-panel)',
+                      border: '1px solid var(--border-input)',
                       borderRadius: '6px',
-                      color: '#FFF',
+                      color: 'var(--text-strong)',
                       padding: '9px 12px',
                       fontSize: '13px',
                     }}
@@ -2129,10 +2133,10 @@ export default function AdminStaffManagementPage() {
                   onChange={(e) => setLeaveForm({ ...leaveForm, reason: e.target.value })}
                   style={{
                     width: '100%',
-                    background: '#121723',
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    background: 'var(--surface-panel)',
+                    border: '1px solid var(--border-input)',
                     borderRadius: '6px',
-                    color: '#FFF',
+                    color: 'var(--text-strong)',
                     padding: '9px 12px',
                     fontSize: '13px',
                     resize: 'none',
@@ -2190,12 +2194,12 @@ export default function AdminStaffManagementPage() {
                   }}
                 />
                 <div>
-                  <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                  <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                     {selectedStaff.name}
                   </h3>
-                  <div style={{ fontSize: '12px', color: 'var(--gold-400)', fontWeight: 600 }}>
+                  <div style={{ fontSize: '12px', color: 'var(--text-accent)', fontWeight: 600 }}>
                     {selectedStaff.role} •{' '}
-                    <span style={{ color: selectedStaff.status === 'active' ? '#4ADE80' : '#F87171' }}>
+                    <span style={{ color: selectedStaff.status === 'active' ? 'var(--semantic-green)' : 'var(--semantic-red)' }}>
                       {selectedStaff.status.toUpperCase()}
                     </span>
                   </div>
@@ -2214,10 +2218,10 @@ export default function AdminStaffManagementPage() {
             <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div
                 style={{
-                  background: '#121723',
+                  background: 'var(--surface-panel)',
                   padding: '14px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  border: '1px solid var(--border-subtle-line)',
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   gap: '10px',
@@ -2226,19 +2230,19 @@ export default function AdminStaffManagementPage() {
               >
                 <div>
                   <span style={{ color: 'var(--text-muted)' }}>Assigned Chair: </span>
-                  <b style={{ color: '#FFF' }}>{selectedStaff.chair ? selectedStaff.chair.name : 'None'}</b>
+                  <b style={{ color: 'var(--text-strong)' }}>{selectedStaff.chair ? selectedStaff.chair.name : 'None'}</b>
                 </div>
                 <div>
                   <span style={{ color: 'var(--text-muted)' }}>Section: </span>
-                  <b style={{ color: '#FFF', textTransform: 'capitalize' }}>{selectedStaff.section || 'Unisex'}</b>
+                  <b style={{ color: 'var(--text-strong)', textTransform: 'capitalize' }}>{selectedStaff.section || 'Unisex'}</b>
                 </div>
                 <div>
                   <span style={{ color: 'var(--text-muted)' }}>Phone: </span>
-                  <b style={{ color: '#FFF' }}>{selectedStaff.phone || 'None'}</b>
+                  <b style={{ color: 'var(--text-strong)' }}>{selectedStaff.phone || 'None'}</b>
                 </div>
                 <div>
                   <span style={{ color: 'var(--text-muted)' }}>Status: </span>
-                  <b style={{ color: selectedStaff.status === 'active' ? '#4ADE80' : '#F87171', textTransform: 'capitalize' }}>
+                  <b style={{ color: selectedStaff.status === 'active' ? 'var(--semantic-green)' : 'var(--semantic-red)', textTransform: 'capitalize' }}>
                     {selectedStaff.status}
                   </b>
                 </div>
@@ -2246,16 +2250,16 @@ export default function AdminStaffManagementPage() {
 
               <div
                 style={{
-                  background: '#111520',
+                  background: 'var(--surface-card-alt)',
                   padding: '14px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.06)',
+                  border: '1px solid var(--border-subtle-line)',
                 }}
               >
-                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--gold-400)', marginBottom: '6px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-accent)', marginBottom: '6px' }}>
                   Specialties &amp; Services
                 </div>
-                <div style={{ fontSize: '13px', color: '#FFF' }}>
+                <div style={{ fontSize: '13px', color: 'var(--text-strong)' }}>
                   {selectedStaff.specialties || 'Hair Cut, Beard Set, Styling, Head Massage, Hair Color'}
                 </div>
               </div>
@@ -2292,7 +2296,7 @@ export default function AdminStaffManagementPage() {
                   }}
                   style={{
                     flex: 1,
-                    color: selectedStaff.status === 'active' ? '#F87171' : '#4ADE80',
+                    color: selectedStaff.status === 'active' ? 'var(--semantic-red)' : 'var(--semantic-green)',
                   }}
                 >
                   {selectedStaff.status === 'active' ? 'Disable Staff' : 'Enable Staff'}

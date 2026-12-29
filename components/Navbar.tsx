@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -108,7 +109,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="navbar-cta">
+          <div className="navbar-cta" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <ThemeToggle compact />
             <a
               href={`tel:${PHONE.replace(/-/g, '')}`}
               className="btn btn-primary btn-sm"
@@ -119,15 +121,18 @@ export default function Navbar() {
             </a>
           </div>
 
-          <button
-            className={`navbar-mobile-btn ${mobileOpen ? 'open' : ''}`}
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+          <div className="navbar-mobile-actions">
+            <ThemeToggle compact />
+            <button
+              className={`navbar-mobile-btn ${mobileOpen ? 'open' : ''}`}
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </div>
       </nav>
 

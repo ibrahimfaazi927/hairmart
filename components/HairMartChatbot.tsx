@@ -162,8 +162,8 @@ export default function HairMartChatbot() {
           <div
             style={{
               padding: '12px 14px',
-              background: '#181C24',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-elevated)',
+              borderBottom: '1px solid var(--border-card)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -187,11 +187,11 @@ export default function HairMartChatbot() {
                 HM
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '13px', color: '#FFFFFF' }}>
+                <div style={{ fontWeight: 700, fontSize: '13px', color: 'var(--text-strong)' }}>
                   Hair Mart Assistant
                 </div>
-                <div style={{ fontSize: '10px', color: '#25D366', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#25D366' }} />
+                <div style={{ fontSize: '10px', color: 'var(--semantic-green)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--semantic-green)' }} />
                   Surathkal Studio • Online
                 </div>
               </div>
@@ -199,7 +199,7 @@ export default function HairMartChatbot() {
 
             <button
               onClick={() => setIsOpen(false)}
-              style={{ color: '#8892A6', fontSize: '16px', padding: '4px', cursor: 'pointer' }}
+              style={{ color: 'var(--text-muted)', fontSize: '16px', padding: '4px', cursor: 'pointer' }}
             >
               ✕
             </button>
@@ -230,12 +230,12 @@ export default function HairMartChatbot() {
                     borderRadius: m.sender === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
                     background: m.sender === 'user'
                       ? 'var(--gold-400)'
-                      : '#1A1F2C',
-                    color: m.sender === 'user' ? '#0C0E12' : '#F3F4F6',
+                      : 'var(--surface-panel)',
+                    color: m.sender === 'user' ? '#0C0E12' : 'var(--text-primary)',
                     fontSize: '12px',
                     lineHeight: '1.45',
                     whiteSpace: 'pre-line',
-                    border: m.sender === 'user' ? 'none' : '1px solid rgba(255, 255, 255, 0.08)',
+                    border: m.sender === 'user' ? 'none' : '1px solid var(--border-card)',
                     fontWeight: m.sender === 'user' ? 600 : 400,
                   }}
                 >
@@ -255,8 +255,8 @@ export default function HairMartChatbot() {
                         padding: '5px 10px',
                         borderRadius: '6px',
                         background: m.actionLink.type === 'whatsapp' ? '#25D366' : 'rgba(212, 175, 55, 0.15)',
-                        color: m.actionLink.type === 'whatsapp' ? '#FFFFFF' : '#D4AF37',
-                        border: m.actionLink.type === 'whatsapp' ? 'none' : '1px solid rgba(212, 175, 55, 0.3)',
+                        color: m.actionLink.type === 'whatsapp' ? '#FFFFFF' : 'var(--text-accent)',
+                        border: m.actionLink.type === 'whatsapp' ? 'none' : '1px solid var(--border-gold)',
                         fontSize: '11px',
                         fontWeight: 600,
                         textDecoration: 'none',
@@ -281,8 +281,8 @@ export default function HairMartChatbot() {
                           padding: '4px 8px',
                           borderRadius: '10px',
                           background: 'rgba(212, 175, 55, 0.08)',
-                          border: '1px solid rgba(212, 175, 55, 0.2)',
-                          color: '#D4AF37',
+                          border: '1px solid var(--border-gold)',
+                          color: 'var(--text-accent)',
                           cursor: 'pointer',
                         }}
                       >
@@ -304,8 +304,8 @@ export default function HairMartChatbot() {
             }}
             style={{
               padding: '8px 12px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              background: '#0E1117',
+              borderTop: '1px solid var(--border-card)',
+              background: 'var(--surface-card)',
               display: 'flex',
               gap: '6px',
             }}
@@ -319,9 +319,9 @@ export default function HairMartChatbot() {
                 flex: 1,
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: '#181C24',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#FFFFFF',
+                background: 'var(--surface-input)',
+                border: '1px solid var(--border-input)',
+                color: 'var(--text-strong)',
                 fontSize: '12px',
                 outline: 'none',
               }}

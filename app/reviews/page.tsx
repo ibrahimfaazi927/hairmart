@@ -127,12 +127,12 @@ export default function ReviewsPage() {
           <div className="card-premium" style={{ marginBottom: 'var(--space-8)', padding: 'var(--space-6)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', flexWrap: 'wrap', gap: 'var(--space-4)', textAlign: 'center' }}>
               <div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-4xl)', fontWeight: 'bold', color: '#F6C926', lineHeight: 1 }}>
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-4xl)', fontWeight: 'bold', color: 'var(--gold-highlight)', lineHeight: 1 }}>
                   5.0
                 </div>
                 <div className="review-stars" style={{ justifyContent: 'center', margin: '6px 0 2px' }}>
                   {'★★★★★'.split('').map((star, i) => (
-                    <span key={i} className="review-star" style={{ fontSize: '18px', color: '#F6C926' }}>{star}</span>
+                    <span key={i} className="review-star" style={{ fontSize: '18px', color: 'var(--gold-highlight)' }}>{star}</span>
                   ))}
                 </div>
                 <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
@@ -143,10 +143,10 @@ export default function ReviewsPage() {
               <div style={{ height: '48px', width: '1px', background: 'var(--border-color)' }} />
 
               <div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-3xl)', fontWeight: 'bold', color: '#FFFFFF' }}>
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-3xl)', fontWeight: 'bold', color: 'var(--text-strong)' }}>
                   100%
                 </div>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--gold-300)', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-accent)', marginTop: '2px' }}>
                   Authentic Formulations
                 </div>
                 <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
@@ -157,10 +157,10 @@ export default function ReviewsPage() {
               <div style={{ height: '48px', width: '1px', background: 'var(--border-color)' }} />
 
               <div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-3xl)', fontWeight: 'bold', color: '#FFFFFF' }}>
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-3xl)', fontWeight: 'bold', color: 'var(--text-strong)' }}>
                   Unisex
                 </div>
-                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--gold-300)', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-accent)', marginTop: '2px' }}>
                   Men, Women &amp; Kids
                 </div>
                 <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
@@ -180,17 +180,17 @@ export default function ReviewsPage() {
               marginBottom: 'var(--space-8)',
               padding: '32px 28px',
               border: '1px solid rgba(246, 201, 38, 0.35)',
-              background: 'radial-gradient(ellipse at 50% 0%, rgba(246, 201, 38, 0.08) 0%, #0E121B 75%)',
+              background: 'radial-gradient(ellipse at 50% 0%, rgba(246, 201, 38, 0.08) 0%, var(--surface-card) 75%)',
             }}
           >
             {submitted ? (
               <div style={{ textAlign: 'center', padding: '24px 12px' }}>
                 <div style={{ fontSize: '42px', marginBottom: '8px' }}>✨🎉</div>
-                <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#FFFFFF', marginBottom: '8px' }}>
+                <h3 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-strong)', marginBottom: '8px' }}>
                   Thank You for Your Review!
                 </h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '13.5px', maxWidth: '480px', margin: '0 auto 20px', lineHeight: 1.5 }}>
-                  Your appraisal means the world to our stylists at <b style={{ color: '#F6C926' }}>Hair Mart Studio</b>. We look forward to welcoming you back soon!
+                  Your appraisal means the world to our stylists at <b style={{ color: 'var(--gold-highlight)' }}>Hair Mart Studio</b>. We look forward to welcoming you back soon!
                 </p>
 
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
@@ -220,10 +220,10 @@ export default function ReviewsPage() {
             ) : (
               <div>
                 <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-                  <div style={{ display: 'inline-block', background: 'rgba(246, 201, 38, 0.15)', color: '#F6C926', fontSize: '11px', fontWeight: 800, padding: '4px 12px', borderRadius: '14px', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
+                  <div style={{ display: 'inline-block', background: 'rgba(246, 201, 38, 0.15)', color: 'var(--gold-highlight)', fontSize: '11px', fontWeight: 800, padding: '4px 12px', borderRadius: '14px', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>
                     Quick Feedback &bull; 30 Seconds
                   </div>
-                  <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#FFFFFF', margin: '0 0 6px 0' }}>
+                  <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-strong)', margin: '0 0 6px 0' }}>
                     Share Your Experience at Hair Mart Studio
                   </h2>
                   <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -251,7 +251,7 @@ export default function ReviewsPage() {
                             cursor: 'pointer',
                             fontSize: '32px',
                             lineHeight: 1,
-                            color: (hoverRating || rating) >= star ? '#F6C926' : 'rgba(255,255,255,0.2)',
+                            color: (hoverRating || rating) >= star ? 'var(--gold-highlight)' : 'var(--border-input)',
                             transition: 'transform 0.15s ease, color 0.15s ease',
                             transform: (hoverRating || rating) >= star ? 'scale(1.15)' : 'scale(1)',
                             padding: '2px 4px',
@@ -261,7 +261,7 @@ export default function ReviewsPage() {
                         </button>
                       ))}
                     </div>
-                    <div style={{ fontSize: '12px', color: '#F6C926', fontWeight: 700, marginTop: '4px' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--gold-highlight)', fontWeight: 700, marginTop: '4px' }}>
                       {rating === 5 ? '5.0 — Excellent / Loved it!' : rating === 4 ? '4.0 — Very Good' : rating === 3 ? '3.0 — Average' : 'Needs Improvement'}
                     </div>
                   </div>
@@ -279,10 +279,10 @@ export default function ReviewsPage() {
                         onChange={(e) => setName(e.target.value)}
                         style={{
                           width: '100%',
-                          background: '#121723',
-                          border: '1px solid rgba(255,255,255,0.12)',
+                          background: 'var(--surface-panel)',
+                          border: '1px solid var(--border-input)',
                           borderRadius: '8px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '10px 12px',
                           fontSize: '13px',
                           outline: 'none',
@@ -301,10 +301,10 @@ export default function ReviewsPage() {
                         onChange={(e) => setPhone(e.target.value)}
                         style={{
                           width: '100%',
-                          background: '#121723',
-                          border: '1px solid rgba(255,255,255,0.12)',
+                          background: 'var(--surface-panel)',
+                          border: '1px solid var(--border-input)',
                           borderRadius: '8px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '10px 12px',
                           fontSize: '13px',
                           outline: 'none',
@@ -323,10 +323,10 @@ export default function ReviewsPage() {
                         onChange={(e) => setService(e.target.value)}
                         style={{
                           width: '100%',
-                          background: '#121723',
-                          border: '1px solid rgba(255,255,255,0.12)',
+                          background: 'var(--surface-panel)',
+                          border: '1px solid var(--border-input)',
                           borderRadius: '8px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '10px 12px',
                           fontSize: '13px',
                           outline: 'none',
@@ -354,10 +354,10 @@ export default function ReviewsPage() {
                         onChange={(e) => setStaff(e.target.value)}
                         style={{
                           width: '100%',
-                          background: '#121723',
-                          border: '1px solid rgba(255,255,255,0.12)',
+                          background: 'var(--surface-panel)',
+                          border: '1px solid var(--border-input)',
                           borderRadius: '8px',
-                          color: '#FFF',
+                          color: 'var(--text-strong)',
                           padding: '10px 12px',
                           fontSize: '13px',
                           outline: 'none',
@@ -378,10 +378,10 @@ export default function ReviewsPage() {
                       onChange={(e) => setComment(e.target.value)}
                       style={{
                         width: '100%',
-                        background: '#121723',
-                        border: '1px solid rgba(255,255,255,0.12)',
+                        background: 'var(--surface-panel)',
+                        border: '1px solid var(--border-input)',
                         borderRadius: '8px',
-                        color: '#FFF',
+                        color: 'var(--text-strong)',
                         padding: '10px 12px',
                         fontSize: '13px',
                         outline: 'none',
@@ -420,7 +420,7 @@ export default function ReviewsPage() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                     <div className="review-stars">
                       {'★'.repeat(rev.rating).split('').map((star, i) => (
-                        <span key={i} className="review-star" style={{ color: '#F6C926' }}>{star}</span>
+                        <span key={i} className="review-star" style={{ color: 'var(--gold-highlight)' }}>{star}</span>
                       ))}
                     </div>
                     <span className="badge badge-neutral" style={{ fontSize: '10px' }}>{rev.date}</span>
@@ -431,7 +431,7 @@ export default function ReviewsPage() {
                   </p>
 
                   <div className="review-author" style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '10px' }}>
-                    <div className="review-author-avatar" style={{ background: '#1F2937', color: '#F6C926', fontWeight: 800 }}>
+                    <div className="review-author-avatar" style={{ background: 'var(--surface-avatar)', color: 'var(--gold-highlight)', fontWeight: 800 }}>
                       {rev.name.charAt(0)}
                     </div>
                     <div>
@@ -456,7 +456,7 @@ export default function ReviewsPage() {
               }}
             >
               <div style={{ fontSize: '36px', marginBottom: '12px' }}>⭐</div>
-              <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#FFFFFF', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-strong)', marginBottom: '8px' }}>
                 No Customer Reviews Published Yet
               </h3>
               <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '20px', lineHeight: 1.5 }}>

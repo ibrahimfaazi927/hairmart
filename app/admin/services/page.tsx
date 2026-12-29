@@ -203,7 +203,7 @@ export default function AdminServicesPage() {
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF', margin: '0 0 4px 0' }}>
+          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-strong)', margin: '0 0 4px 0' }}>
             Services Catalogue
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
@@ -222,15 +222,15 @@ export default function AdminServicesPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div style={{ background: '#0F131D', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', background: '#090B10', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '6px', padding: '0 12px', minWidth: '300px' }}>
+      <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-card)', borderRadius: '10px', padding: '16px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', background: 'var(--surface-input)', border: '1px solid var(--border-input)', borderRadius: '6px', padding: '0 12px', minWidth: '300px' }}>
           <span style={{ color: 'var(--text-muted)', marginRight: '8px' }}>🔍</span>
           <input
             type="text"
             placeholder="Search catalogue service..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ width: '100%', background: 'transparent', border: 'none', color: '#FFF', padding: '10px 0', fontSize: '13px', outline: 'none' }}
+            style={{ width: '100%', background: 'transparent', border: 'none', color: 'var(--text-strong)', padding: '10px 0', fontSize: '13px', outline: 'none' }}
           />
         </div>
 
@@ -273,8 +273,8 @@ export default function AdminServicesPage() {
             <div
               key={s.id}
               style={{
-                background: '#0E121B',
-                border: '1px solid rgba(255,255,255,0.08)',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--border-card)',
                 borderRadius: '10px',
                 overflow: 'hidden',
                 display: 'flex',
@@ -282,7 +282,7 @@ export default function AdminServicesPage() {
               }}
             >
               {/* Photo */}
-              <div style={{ position: 'relative', width: '100%', height: '140px', background: '#161B26' }}>
+              <div style={{ position: 'relative', width: '100%', height: '140px', background: 'var(--surface-muted)' }}>
                 <img
                   src={s.image || 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&auto=format&fit=crop&q=80'}
                   alt={s.name}
@@ -324,10 +324,10 @@ export default function AdminServicesPage() {
               <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
-                    <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+                    <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                       {s.name}
                     </h3>
-                    <span style={{ fontSize: '16px', fontWeight: 700, color: 'var(--gold-400)' }}>
+                    <span style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-accent)' }}>
                       ₹{s.price}
                     </span>
                   </div>
@@ -337,7 +337,7 @@ export default function AdminServicesPage() {
                 </div>
 
                 {/* Actions */}
-                <div style={{ display: 'flex', gap: '8px', marginTop: '14px', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ display: 'flex', gap: '8px', marginTop: '14px', paddingTop: '10px', borderTop: '1px solid var(--border-subtle-line)' }}>
                   <button
                     type="button"
                     className="btn btn-outline btn-sm"
@@ -350,7 +350,7 @@ export default function AdminServicesPage() {
                     type="button"
                     className="btn btn-outline btn-sm"
                     onClick={() => handleToggleActive(s)}
-                    style={{ flex: 1, fontSize: '12px', color: s.active ? '#F87171' : '#4ADE80' }}
+                    style={{ flex: 1, fontSize: '12px', color: s.active ? 'var(--semantic-red)' : 'var(--semantic-green)' }}
                   >
                     {s.active ? 'Disable' : 'Enable'}
                   </button>
@@ -375,9 +375,9 @@ export default function AdminServicesPage() {
          ═══════════════════════════════════════════════════════════════ */}
       {showModal && (
         <div className="thermal-modal-backdrop">
-          <div style={{ background: '#0E121B', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', width: '100%', maxWidth: '480px', padding: '24px' }}>
+          <div style={{ background: 'var(--surface-card)', border: '1px solid var(--border-input)', borderRadius: '12px', width: '100%', maxWidth: '480px', padding: '24px', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#FFF', margin: 0 }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-strong)', margin: 0 }}>
                 {editService ? 'Edit Catalogue Service' : '+ Add New Service'}
               </h3>
               <button
@@ -400,7 +400,7 @@ export default function AdminServicesPage() {
                   placeholder="e.g. Precision Fade Hair Cut"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 />
               </div>
 
@@ -415,7 +415,7 @@ export default function AdminServicesPage() {
                     min="0"
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: e.target.value })}
-                    style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                   />
                 </div>
                 <div>
@@ -427,7 +427,7 @@ export default function AdminServicesPage() {
                     min="5"
                     value={form.duration}
                     onChange={(e) => setForm({ ...form, duration: e.target.value })}
-                    style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                    style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                   />
                 </div>
               </div>
@@ -448,9 +448,9 @@ export default function AdminServicesPage() {
                     style={{
                       padding: '8px 10px',
                       borderRadius: '6px',
-                      border: modalSection === 'women' ? '2px solid #EC4899' : '1px solid rgba(255,255,255,0.1)',
-                      background: modalSection === 'women' ? 'rgba(236,72,153,0.18)' : '#121723',
-                      color: modalSection === 'women' ? '#F472B6' : '#9CA3AF',
+                      border: modalSection === 'women' ? '2px solid #EC4899' : '1px solid var(--border-input)',
+                      background: modalSection === 'women' ? 'rgba(236,72,153,0.18)' : 'var(--surface-panel)',
+                      color: modalSection === 'women' ? 'var(--semantic-pink)' : 'var(--text-muted)',
                       fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -468,9 +468,9 @@ export default function AdminServicesPage() {
                     style={{
                       padding: '8px 10px',
                       borderRadius: '6px',
-                      border: modalSection === 'men' ? '2px solid #3B82F6' : '1px solid rgba(255,255,255,0.1)',
-                      background: modalSection === 'men' ? 'rgba(59,130,246,0.18)' : '#121723',
-                      color: modalSection === 'men' ? '#60A5FA' : '#9CA3AF',
+                      border: modalSection === 'men' ? '2px solid #3B82F6' : '1px solid var(--border-input)',
+                      background: modalSection === 'men' ? 'rgba(59,130,246,0.18)' : 'var(--surface-panel)',
+                      color: modalSection === 'men' ? 'var(--semantic-blue)' : 'var(--text-muted)',
                       fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -484,9 +484,9 @@ export default function AdminServicesPage() {
                     style={{
                       padding: '8px 10px',
                       borderRadius: '6px',
-                      border: modalSection === 'all' || modalSection === 'unisex' ? '2px solid var(--gold-400)' : '1px solid rgba(255,255,255,0.1)',
-                      background: modalSection === 'all' || modalSection === 'unisex' ? 'rgba(212,175,55,0.18)' : '#121723',
-                      color: modalSection === 'all' || modalSection === 'unisex' ? 'var(--gold-400)' : '#9CA3AF',
+                      border: modalSection === 'all' || modalSection === 'unisex' ? '2px solid var(--gold-400)' : '1px solid var(--border-input)',
+                      background: modalSection === 'all' || modalSection === 'unisex' ? 'rgba(212,175,55,0.18)' : 'var(--surface-panel)',
+                      color: modalSection === 'all' || modalSection === 'unisex' ? 'var(--text-accent)' : 'var(--text-muted)',
                       fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -504,7 +504,7 @@ export default function AdminServicesPage() {
                 <select
                   value={form.categoryId}
                   onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px' }}
                 >
                   {categories
                     .filter((c) => {
@@ -538,7 +538,7 @@ export default function AdminServicesPage() {
                 {/* Image Preview & Upload Controls */}
                 <div
                   style={{
-                    background: '#121723',
+                    background: 'var(--surface-panel)',
                     border: '1px dashed rgba(246, 201, 38, 0.35)',
                     borderRadius: '8px',
                     padding: '12px',
@@ -554,9 +554,9 @@ export default function AdminServicesPage() {
                       height: '70px',
                       borderRadius: '6px',
                       overflow: 'hidden',
-                      background: '#1A2130',
+                      background: 'var(--surface-elevated)',
                       flexShrink: 0,
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      border: '1px solid var(--border-input)',
                       position: 'relative',
                     }}
                   >
@@ -629,10 +629,10 @@ export default function AdminServicesPage() {
                       onChange={(e) => setForm({ ...form, image: e.target.value })}
                       style={{
                         width: '100%',
-                        background: '#0D111A',
-                        border: '1px solid rgba(255,255,255,0.12)',
+                        background: 'var(--surface-input-alt)',
+                        border: '1px solid var(--border-input)',
                         borderRadius: '6px',
-                        color: '#FFF',
+                        color: 'var(--text-strong)',
                         padding: '8px 10px',
                         fontSize: '12px',
                       }}
@@ -650,7 +650,7 @@ export default function AdminServicesPage() {
                   placeholder="Service details and instructions..."
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  style={{ width: '100%', background: '#121723', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#FFF', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
+                  style={{ width: '100%', background: 'var(--surface-panel)', border: '1px solid var(--border-input)', borderRadius: '6px', color: 'var(--text-strong)', padding: '10px 12px', fontSize: '13px', resize: 'none' }}
                 />
               </div>
 
